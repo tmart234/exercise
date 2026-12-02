@@ -1,0 +1,996 @@
+{
+  "schema_version": "1.0.0",
+  "ontology_version": "3.0.0",
+  "last_verified": "2026-12-01",
+  "method_pillar": {
+    "best_practice": [
+      "Peer-reviewed neuroscience, cognitive longevity, fascia biology, spine medicine, tendon mechanobiology, motor learning, and high-altitude physiology",
+      "Explicit epistemic grading separating human RCTs/meta-analyses from mechanistic, preclinical, and empirical coaching models",
+      "Non-negotiable clinical scope boundaries for L5-S1 disc history and cranio-cervical concussion/HAE red flags"
+    ],
+    "process_set": [
+      "1. Brain + Body Intake & Athlete Profile Instantiation (assets/athlete-profile.schema.json)",
+      "2. Readiness Gate Evaluation (L5-S1 Traffic Light + Concussion/HAE Screen + Morning HRV/Sleep)",
+      "3. Stage & Versatile Coaching Mode Selection (Stages 1-3; Modes 1-7)",
+      "4. 6-Block + Overnight Block-7 Session Compilation enforcing Brain-Body Parity",
+      "5. Live Assess -> Drill -> Reassess Grading & Kaizen Micro-Progression",
+      "6. Active Literature Verification for novel injuries, expeditions, or modalities"
+    ],
+    "framework": {
+      "ontology_ref": "references/ontology.md",
+      "viewpoint_ids": [
+        "VP-SESSION",
+        "VP-BRAIN-LONGEVITY",
+        "VP-L5S1-SAFETY",
+        "VP-COLORADO-TRANSFER",
+        "VP-PERIODIZATION"
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "DOM-BRAIN",
+      "type": "domain",
+      "name": "Brain & Cognitive Longevity",
+      "summary": "Co-primary domain governing hippocampal neurogenesis, newborn neuron survival, cortical map fidelity, sensory-cranial acuity, cerebral white-matter integrity, prefrontal/vagal control, overnight glymphatic clearance, and cranio-cervical TBI defense."
+    },
+    {
+      "id": "DOM-BODY",
+      "type": "domain",
+      "name": "Somatic, Fascial & Structural Health",
+      "summary": "Co-primary domain governing fascial sensory-elasticity, ground-up foot-to-glute tensegrity, L5-S1 axial decompression and spinal engine mechanics, tendon collagen remodeling, structural balance/RFD, and polarized high-altitude conditioning."
+    },
+    {
+      "id": "DOM-BRIDGE",
+      "type": "domain",
+      "name": "Bidirectional Brain-Body Couplings",
+      "summary": "Causal neuro-humoral, autonomic, sensory, and sleep feedback loops demonstrating that brain longevity and somatic athleticism operate as one closed-loop organism."
+    },
+
+    {
+      "id": "SYS-BRN-NEUROGEN",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Hippocampal Neurogenesis, BDNF & Lactate-Irisin Axis",
+      "summary": "Aerobic and lactate-pulsed myokine signaling (PGC-1alpha/FNDC5-irisin + MCT2 lactate -> SIRT1 -> BDNF) that expands hippocampal volume and drives dentate gyrus neurogenesis.",
+      "mechanisms": [
+        "Aerobic cerebrovascular perfusion and serum BDNF elevation",
+        "Skeletal muscle PGC-1alpha/FNDC5-irisin BBB crossing",
+        "Exercise lactate shuttling via MCT2 fueling neurons and SIRT1-mediated BDNF transcription"
+      ],
+      "failure_modes": [
+        "Chronic sedentarism leading to accelerated hippocampal shrinkage",
+        "All-grind cortisol overload without aerobic base or recovery"
+      ],
+      "weekly_med": "2x Zone 2 nasal aerobic base (30-50m) + 1x crisp Bannister lactate intervals"
+    },
+    {
+      "id": "SYS-BRN-PLAST",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Cortical Plasticity, Neuromodulatory Gates & Newborn Neuron Survival",
+      "summary": "Focused ACh/NA/DA plasticity gating paired with effortful novel physical skill acquisition to rescue exercise-born hippocampal neurons and prevent cortical map smudging.",
+      "mechanisms": [
+        "ACh (basal nucleus of Meynert) attention gate + NA (locus coeruleus) novelty + DA (VTA) reward/LTD noise clearing",
+        "Curlik-Shors MAP principle: novel effortful skill learning rescues aerobic-born hippocampal cells",
+        "Phased motor focus: Internal remapping -> External automaticity -> Differential Learning variability"
+      ],
+      "failure_modes": [
+        "Mindless high-fatigue repetition causing somatosensory cortical smudging",
+        "Autopilot cardio without novel skill challenge allowing newborn neurons to die"
+      ],
+      "weekly_med": "3-5x brief (5-10m), phone-free, high-attention novel neuro-motor bouts at ~80% success"
+    },
+    {
+      "id": "SYS-BRN-SENSORY",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Sensory-Cranial Bandwidth & Cerebellar Prediction Stack",
+      "summary": "Visual (CN III/IV/VI), Vestibular (CN VIII Horizontal + RALP/LARP diagonals), Cranial Nerves (CN V/X/XI), Proprioceptive R-Phase mapping, and 3-zone cerebellar calibration.",
+      "mechanisms": [
+        "Visual > Vestibular > Proprioceptive sensory prediction hierarchy",
+        "Metronome VOR (120-180 BPM), Brock String vergence, Hart Chart saccades, RALP/LARP 3D canals",
+        "Lifelong visual/vestibular/sensory maintenance lowering modifiable dementia risk"
+      ],
+      "failure_modes": [
+        "Sensory degradation shrinking the Threat Bucket and accelerating cognitive decline",
+        "Blurry dynamic visual acuity under ski/MTB chatter or whitewater surges"
+      ],
+      "weekly_med": "Daily 5-8 min focused Assess -> Drill -> Reassess sensory-cranial calibration"
+    },
+    {
+      "id": "SYS-BRN-WM",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Cerebral White-Matter Integrity & Executive Function",
+      "summary": "Structural preservation of cerebral white-matter tracts and microvascular brain resilience via progressive resistance training and metabolic health.",
+      "mechanisms": [
+        "Twice-weekly progressive resistance training slowing white matter hyperintensity (WMH) progression",
+        "Preserved regional T1w/T2w tract integrity correlating with gait speed and executive function",
+        "IGF-1, insulin sensitivity, and cerebral small-vessel protection"
+      ],
+      "failure_modes": [
+        "Skipping progressive strength training in favor of cardio-only or mobility-only routines"
+      ],
+      "weekly_med": ">=2x/week progressive stable-surface resistance training year-round"
+    },
+    {
+      "id": "SYS-BRN-AUTONOMIC",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Neurovisceral Vagal Tone, Prefrontal Control & Anti-Neuroinflammation",
+      "summary": "Cardiac vagal tone (HRV/RMSSD) regulating prefrontal executive function, Central Governor pacing, and the cholinergic anti-inflammatory pathway suppressing central/peripheral cytokines.",
+      "mechanisms": [
+        "Thayer-Lane Neurovisceral Integration linking resting RMSSD to PFC executive inhibition",
+        "Tracey Cholinergic Anti-Inflammatory Pathway (CN X -> alpha7nAChR suppressing TNF/IL-1beta)",
+        "Bannister/Noakes Central Governor pacing and high-altitude autonomic acclimatization"
+      ],
+      "failure_modes": [
+        "Unbuffered high-altitude (>=3,500 m) or life-stress sympathetic dominance eroding HRV and PFC clarity",
+        "Chronic neuroinflammation and anxious tunnel-vision pacing"
+      ],
+      "weekly_med": "Daily 2-3 min extended-exhale vagal reset (4s/8s) + HRV tracking + Week 4 play deload"
+    },
+    {
+      "id": "SYS-BRN-GLYMPH",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Overnight Glymphatic Clearance & Sleep-Spindle Consolidation",
+      "summary": "Deep NREM slow-wave sleep driving convective clearance of brain amyloid-beta and tau into plasma alongside focal NREM Stage 2 sleep spindles cementing daytime learning.",
+      "mechanisms": [
+        "Sleep-active interstitial fluid expansion clearing amyloid-beta and tau in humans",
+        "Focal motor-cortex sleep spindle trains consolidating procedural and motor-imagery memory",
+        "Nocturnal GH window protected by 2-4h pre-sleep heavy-meal cutoff"
+      ],
+      "failure_modes": [
+        "Sleep deprivation (<6.5h) spiking overnight amyloid-beta and erasing motor plasticity gains"
+      ],
+      "weekly_med": "7.5-9h nightly protected sleep (BLK-07) + pre-sleep autonomic down-regulation"
+    },
+    {
+      "id": "SYS-BRN-TBI",
+      "type": "biological_system",
+      "domain_id": "DOM-BRAIN",
+      "name": "Cranio-Cervical Impact Defense & Concussion Governance",
+      "summary": "Multi-planar cervical motor control and isometric strength combined with visual-vestibular hazard scanning, helmet compliance, and strict Head Acceleration Event (HAE) red-flag governance.",
+      "mechanisms": [
+        "4-way cervical isometric/eccentric/motor-control conditioning (flexion, extension, lateral flexion, rotation)",
+        "Early visual-vestibular hazard recognition preventing mountain collisions",
+        "Immediate clinical stop rule upon any suspected concussion symptom"
+      ],
+      "failure_modes": [
+        "Over-relying on neck strength as false concussion immunity",
+        "Returning to high-speed skiing, MTB, or whitewater with unresolved post-impact vestibular symptoms"
+      ],
+      "weekly_med": "2x/wk submax 4-way cervical motor control/isometrics + mandatory helmet & HAE red-flag governance"
+    },
+
+    {
+      "id": "SYS-BDY-FASCIA",
+      "type": "biological_system",
+      "domain_id": "DOM-BODY",
+      "name": "Fascial Sensory-Elastic Matrix & TLF Glide",
+      "summary": "Collagenous tensegrity network housing dense mechanoreceptors (Golgi, Pacinian, Ruffini, Interstitial III/IV), elastic catapult storage, and thoracolumbar fascial (TLF) shear glide.",
+      "mechanisms": [
+        "Schleip 6 Fascial Fitness Principles (countermovement, ninja silence, spiral stretch, hydration, 6-24m remodeling)",
+        "Ruffini slow tangential shear (~1 cm/s) inhibiting sympathetic tone",
+        "Glute max <-> contralateral latissimus dorsi TLF diagonal force transfer"
+      ],
+      "failure_modes": [
+        "Sympathetic/TGF-beta1 lumbar myofibroblast contraction (0.95-2.63 N) corrupting proprioception",
+        "~20% TLF shear glide loss and collagen crimp flattening from long static stretching (>15s)"
+      ],
+      "weekly_med": "2-3 non-consecutive elastic bouts (48-72h spacing) + post-session targeted slow-shear rolling"
+    },
+    {
+      "id": "SYS-BDY-TENSEG",
+      "type": "biological_system",
+      "domain_id": "DOM-BODY",
+      "name": "Ground-Up Foot-to-Glute Tensegrity & Pelvic Floor Integration",
+      "summary": "Active forefoot/windlass arch alignment (1st-2nd toe pads) locked seamlessly with the pelvic floor and gluteus maximus to eliminate segmented calf/quad compensation.",
+      "mechanisms": [
+        "Xie plantar-arch-to-glute windlass pathway (2-min elevated toe-roll diagnostic)",
+        "Heus 4-position slant board (arch downhill priority) & pelvic-floor <-> pronation link"
+      ],
+      "failure_modes": [
+        "Collapsed pronation dumping rotational torque into knees and L5-S1",
+        "Premature minimalist footwear transition before wiring glute drive"
+      ],
+      "weekly_med": "4-6x/wk 5-8 min barefoot arch-glute & Rev6 alignment priming"
+    },
+    {
+      "id": "SYS-BDY-SPINE",
+      "type": "biological_system",
+      "domain_id": "DOM-BODY",
+      "name": "Axial Decompression, Gracovetsky Spinal Engine & L5-S1 Resilience",
+      "summary": "Dynamic neutral lumbar lordosis uniting Heus unloaded axial decompression, Gracovetsky rotational torque coupling, BJSM post-disc multifidus remodeling, and Flexion-Relaxation Phenomenon (FRP) defense.",
+      "mechanisms": [
+        "Heus Rev6 Six Essentials unloaded decompression + tailbone relaxation",
+        "360-degree diaphragmatic bracing under load preventing 74-82% FRP passive disc creep",
+        "Progressive resistance + deep multifidus activation reversing post-disc fatty infiltration/fibrosis"
+      ],
+      "failure_modes": [
+        "Loaded lumbar flexion/rotation crossing FRP cliff causing acute erector spasm or disc re-injury",
+        "Chronic spinal rigidity freezing TLF glide and keeping myofibroblasts contracted"
+      ],
+      "weekly_med": "Daily decompression + 2-4x/wk spine-sparing carries, anti-rotation, and neutral hip hinges"
+    },
+    {
+      "id": "SYS-BDY-TENDON",
+      "type": "biological_system",
+      "domain_id": "DOM-BODY",
+      "name": "Tendon & Collagen Mechanobiology",
+      "summary": "Targeted extracellular-matrix remodeling using brief loading bouts (<=10 min ceiling), 6-hour refractory spacing, glycine/proline + Vitamin C pre-loading, and 30s isometric stress-relaxation during tendon flares.",
+      "mechanisms": [
+        "Baar 10-min signaling ceiling & >=6h fibroblast refractory period",
+        "15g gelatin/collagen + 50mg Vitamin C 30-60 min pre-load elevating PINP collagen synthesis",
+        "30s heavy overcoming isometrics relieving stress-shielding in degenerated tendon cores"
+      ],
+      "failure_modes": [
+        "Habitual pre-exercise NSAIDs suppressing stem-cell/collagen repair",
+        "Jumping onto irritated tendons instead of shifting temporarily to 30s heavy isometrics"
+      ],
+      "weekly_med": "Progressive 4010 eccentrics baseline; Baar 30s isometric protocol immediately if tendon flares"
+    },
+    {
+      "id": "SYS-BDY-STRUCT",
+      "type": "biological_system",
+      "domain_id": "DOM-BODY",
+      "name": "Structural Balance, Antagonist Relaxation & Reactive RFD",
+      "summary": "Poliquin structural balance ratios removing protective neural inhibition, paired with Marinovich antagonist relaxation switching and Verkhoshansky 3-stage plyometric progression.",
+      "mechanisms": [
+        "Poliquin ratios (ER >=9.8%, Powell/Trap-3 10.6%, VMO step-ups, fast-twitch 3-7 rep hamstrings, 4-digit tempos)",
+        "Stage 2-3 Poliquin Wave Loading (8/6/4, 7/5/3) avoiding grinding co-contraction",
+        "Verkhoshansky staged plyometrics (Absorption -> GCT Reduction -> Gatekept Shock)"
+      ],
+      "failure_modes": [
+        "Grinding heavy barbell lifts to failure wiring protective antagonist braking",
+        "Weak rotator cuff/VMO/hamstrings exposing shoulders and ACLs to mountain trauma"
+      ],
+      "weekly_med": "2-4x/wk stable-surface structural balance lifting (2-3 RIR) + 2x/wk crisp reactivity"
+    },
+    {
+      "id": "SYS-BDY-CARDIO",
+      "type": "biological_system",
+      "domain_id": "DOM-BODY",
+      "name": "Polarized Endurance & High-Altitude Work Capacity",
+      "summary": "Bannister polarized aerobic floor + crisp repeatable progressive intervals + Scottish climbing tapers calibrated for Colorado altitude hypoxia and backcountry eccentric fatigue.",
+      "mechanisms": [
+        "Zone 2 nasal aerobic mitochondrial/capillary base (65-75% HRmax)",
+        "Low-volume repeatable Bannister intervals expanding VO2max and Central Governor ceiling",
+        ">=48h eccentric recovery buffer after big backcountry ski tours"
+      ],
+      "failure_modes": [
+        "Chronic grey-zone junk mileage degrading fast-twitch power and HRV",
+        "Stacking heavy leg lifting inside the >24h post-ski-tour strength deficit window"
+      ],
+      "weekly_med": "2x Zone 2 + 1x Bannister progressive intervals + Week 4 supercompensation taper"
+    },
+
+    {
+      "id": "MST-01",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Dr. Michael Merzenich",
+      "summary": "Neuroplasticity compiler: adult cortical remodeling via ACh/NA/DA neuromodulatory gates, high signal-to-noise precision, and preventing repetitive cortical smudging."
+    },
+    {
+      "id": "MST-02",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Dr. Eric Cobb (Z-Health)",
+      "summary": "Applied neurocentric performance: Visual > Vestibular > Proprioceptive hierarchy, Threat Bucket, PMRF/cerebellum, Brock/Hart/RALP-LARP/CN V-X-XI, and Assess-Drill-Reassess grading."
+    },
+    {
+      "id": "MST-03",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Dr. Robert Schleip",
+      "summary": "Fascia biology: active lumbar myofibroblast contractility, TLF nociception/glide, mechanoreceptor dosing (Ruffini/Pacinian/Golgi/Interstitial), 6 Fascial Fitness principles, Viking vs. Contortionist phenotypes."
+    },
+    {
+      "id": "MST-04",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Chong Xie (Hyperarch)",
+      "summary": "Ground-up foot-to-glute fascial tensegrity, big-toe/windlass pressure alignment, 2-min elevated toe-roll diagnostic, gradual minimalist transition, and overnight GH fasting hygiene."
+    },
+    {
+      "id": "MST-05",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Dr. Edythe Heus (Rev6)",
+      "summary": "Rev6 Six Essentials axial decompression, pelvic-floor <-> foot-pronation link, <=10-15s collagen crimp preservation, arch-downhill slant board, firm physio ball, spiral dominance."
+    },
+    {
+      "id": "MST-06",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Marv Marinovich (SSL / ProBodX)",
+      "summary": "Soviet relaxation & fast contract-relax switching, anti-co-contraction lifting discipline, barefoot footwork, dynamic water-weight ballwork, and zero-impact Poolwork."
+    },
+    {
+      "id": "MST-07",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Charles Poliquin",
+      "summary": "Structural balance ratios removing neural inhibition, VMO step-ups & 1-1/4 squats, fast-twitch low-rep hamstrings, 4-digit tempos, Wave Loading, 6-12-25, and Kaizen periodization."
+    },
+    {
+      "id": "MST-08",
+      "type": "lineage",
+      "tier": "core_master",
+      "name": "Sir Roger Bannister",
+      "summary": "Autonomic neurology & brain-governed endurance (Central Governor foundation), time-efficient repeatable progressive intervals, and total recovery play tapers."
+    },
+    {
+      "id": "MST-09",
+      "type": "lineage",
+      "tier": "supporting_science",
+      "name": "Serge Gracovetsky (Spinal Engine)",
+      "summary": "Lordotic lumbar spine couples pelvic lateral tilt into axial locomotion torque while thoracic counter-rotation zeros lumbar shear near T12/L1."
+    },
+    {
+      "id": "MST-10",
+      "type": "lineage",
+      "tier": "supporting_science",
+      "name": "Yuri Verkhoshansky (Shock Method)",
+      "summary": "Staged plyometric continuum minimizing amortization and GCT only after landing absorption and structural balance gates are earned."
+    },
+    {
+      "id": "MST-11",
+      "type": "lineage",
+      "tier": "supporting_science",
+      "name": "Dr. Keith Baar (Tendon Mechanobiology)",
+      "summary": "10-minute tendon signaling ceiling, >=6h refractory window, 15g gelatin/collagen + 50mg Vit C pre-load, and 30s heavy overcoming isometrics for stress-shielded tendinopathy."
+    },
+    {
+      "id": "MST-12",
+      "type": "lineage",
+      "tier": "supporting_science",
+      "name": "Modern Motor Learning & Sleep Consolidation (Wulf / Schollhorn)",
+      "summary": "Staged Internal -> External -> Differential Learning attentional shift consolidated by focal motor-cortex sleep spindles and motor imagery."
+    },
+    {
+      "id": "MST-13",
+      "type": "lineage",
+      "tier": "supporting_science",
+      "name": "Exercise Neurogenesis & Cognitive Longevity (Erickson / Curlik-Shors / Liu-Ambrose / Lancet)",
+      "summary": "Aerobic BDNF/lactate-irisin hippocampal proliferation + novel skill neuron survival (MAP) + progressive RT white-matter preservation + 14 modifiable dementia risk factors."
+    },
+    {
+      "id": "MST-14",
+      "type": "lineage",
+      "tier": "supporting_science",
+      "name": "Glymphatic & Neurovisceral Science (Nedergaard / Thayer / Tracey)",
+      "summary": "Overnight human glymphatic amyloid-beta/tau clearance, resting HRV/prefrontal executive integration, and vagal cholinergic anti-inflammatory signaling."
+    },
+
+    {
+      "id": "EVD-MERZ-2014",
+      "type": "evidence",
+      "name": "Merzenich, Van Vleet & Nahum (2014)",
+      "summary": "Brain plasticity-based therapeutics detailing ACh/NA/DA gates and competitive cortical remodeling.",
+      "citation": "Merzenich MM, Van Vleet TM, Nahum M. Front Hum Neurosci. 2014;8:385.",
+      "identifier": "PMC4072971",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Synthesizes human cognitive/rehab trials alongside foundational primate neurophysiology (Byl & Merzenich 1996)."
+    },
+    {
+      "id": "EVD-SCHLEIP-2019",
+      "type": "evidence",
+      "name": "Schleip et al. (2019) Active Fascial Contractility",
+      "summary": "Human lumbar fascia shows highest myofibroblast density (1.52%) and active TGF-beta1/sympathetic contraction (0.95-2.63 N, >27x sensory threshold).",
+      "citation": "Schleip R et al. Front Physiol. 2019;10:336.",
+      "identifier": "PMC6455047",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Ex vivo human histology paired with murine contractility testing; forces affect proprioception rather than mechanical spinal buckling."
+    },
+    {
+      "id": "EVD-BJSM-2018",
+      "type": "evidence",
+      "name": "Zugel, Schleip, Hodges et al. (2018) BJSM Consensus",
+      "summary": "Post-disc-injury deep multifidus atrophy/fibrosis reversal requires activation, gliding, progressive resistance, and aerobic work; chronic pre-exercise NSAIDs blunt collagen repair.",
+      "citation": "Zugel M et al. Br J Sports Med. 2018;52:1497.",
+      "identifier": "PMC6241620",
+      "evidence_grade": "clinical_consensus",
+      "caveat": "International consensus statement synthesizing preclinical and clinical fascia/spine studies."
+    },
+    {
+      "id": "EVD-TLF-2021",
+      "type": "evidence",
+      "name": "Sinhorim, Schleip et al. (2021) TLF Nociception",
+      "summary": "Thoracolumbar fascia contains 3x higher CGRP nociceptors than muscle and ~20% lower shear strain in chronic LBP.",
+      "citation": "Sinhorim L et al. J Clin Med. 2021;10:4342.",
+      "identifier": "PMC8509394",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Anatomical/nociceptive review combining human biopsy and experimental saline-injection studies."
+    },
+    {
+      "id": "EVD-BANNISTER-NOAKES",
+      "type": "evidence",
+      "name": "Bannister (1954) & Noakes (2012) Central Governor",
+      "summary": "Endurance pacing and fatigue are regulated centrally by the brain to preserve homeostasis; skeletal muscle is never 100% recruited.",
+      "citation": "Bannister RG & Cunningham DJC. J Physiol 1954; Noakes TD. Front Physiol 2012;3:82.",
+      "identifier": "PMC1365698 / PMC3323922",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Central Governor remains an evolving integrative neurophysiological model alongside peripheral metabolic limiters."
+    },
+    {
+      "id": "EVD-BAAR-2017",
+      "type": "evidence",
+      "name": "Shaw & Baar (2017) & Baar (2017) Collagen/Tendon Mechanobiology",
+      "summary": "15g gelatin + 50mg Vit C 60 min pre-load doubles PINP collagen synthesis; tendon signaling saturates in <=10 min with >=6h refractory period.",
+      "citation": "Shaw G et al. AJCN 2017;105(1):136-143; Baar K. Sports Med 2017;47:5-11.",
+      "identifier": "PMC5183725 / PMC5371618",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Shaw 2017 was a small mechanistic crossover trial (n=8); clinically supported by ankle/Achilles collagen RCTs (Dressler 2018 PMC5950747; Praet 2019), but acts as an adjunct to progressive loading."
+    },
+    {
+      "id": "EVD-FRP-LBP",
+      "type": "evidence",
+      "name": "Lumbar Flexion-Relaxation Phenomenon (FRP) & Loaded Spasm",
+      "summary": "At 74-82% trunk flexion, erectors silence transferring load to passive discs/ligaments; under 15-25 kg load >45% of healthy men had erector spasm (+78% EMG); 30-60% of cyclists get LBP.",
+      "citation": "PMID: 36239128; PMC5707781; MDPI 2026 26(7):2214.",
+      "identifier": "PMID:36239128 / PMC5707781",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Lab EMG/biomechanical trials; individual flexion thresholds vary with hip mobility and bike/pack setup."
+    },
+    {
+      "id": "EVD-ALT-HRV-2026",
+      "type": "evidence",
+      "name": "High-Altitude HRV Autonomic Meta-Analysis (2026)",
+      "summary": "Acute exposure >=3,500 m (15 studies, n=698) markedly reduces RMSSD/SDNN/HF and raises LF/HF indicating vagal withdrawal and sympathetic predominance.",
+      "citation": "PRISMA High-Altitude HRV Meta-Analysis (2026).",
+      "identifier": "PMC12812737",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "Effect strongest during acute exposure (>=3,500 m); moderate chronic altitude (1,600-2,500 m) shows favorable adaptation over 1-3 weeks (PMC12208853)."
+    },
+    {
+      "id": "EVD-SKIMO-2018",
+      "type": "evidence",
+      "name": "Haslinger et al. (2018) Skimo Fatigue & Foam-Rolling RCT",
+      "summary": "Single ski tour (avg 16.4 kg pack/skis, n=50) cuts concentric (-5%) and eccentric (-8%) quad/hamstring torque; 16-20h rest insufficient; foam rolling gave ZERO strength recovery benefit.",
+      "citation": "Haslinger S et al. Front Physiol. 2018 (plus Koller et al. 2015 PMC5117052).",
+      "identifier": "PMC6277900",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "Tests acute muscular torque recovery after multi-day ski touring; does not negate slow-shear Ruffini sensory/autonomic effects."
+    },
+    {
+      "id": "EVD-R1-FIORE",
+      "type": "evidence",
+      "name": "Fiore (2003) & Elite Whitewater Paddler Injury Epidemiology",
+      "summary": "n=302 elite paddlers (10.19 injuries/1000 sessions): top sites are shoulder/scapula (anterior dislocation during high brace), hand/wrist, and low back/pelvis.",
+      "citation": "Fiore DC. Wildern Environ Med 2003; ResearchGate 8921490.",
+      "identifier": "Fiore-2003 / RG8921490",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Epidemiologic survey primarily across whitewater kayakers/paddlers; directly transfers to R1 high-brace/single-blade mechanics."
+    },
+    {
+      "id": "EVD-MOTOR-2022",
+      "type": "evidence",
+      "name": "Wulf External Focus & Schollhorn Differential Learning (Gokeler 2019; 2022 RCT)",
+      "summary": "External Focus (ES=1.19) and Differential Learning (ES=1.81-1.99) significantly reduce ACL-risk knee abduction mechanics compared with internal-only cues.",
+      "citation": "Gokeler A et al. Sports Med 2019 (PMC6548061); 2022 RCT (PMC9408147); 2021 Meta-analysis (PMC8138164).",
+      "identifier": "PMC6548061 / PMC9408147",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "2021 DL meta-analysis (PMC8138164) notes heterogeneity and modest sample sizes; deploy DL only after Stage 1 mechanical foundations."
+    },
+    {
+      "id": "EVD-ERICKSON-BDNF",
+      "type": "evidence",
+      "name": "Erickson et al. (2011) & Lactate-Irisin-BDNF Reviews",
+      "summary": "12 months aerobic exercise increased anterior hippocampal volume (~2%) and serum BDNF; exercise lactate & PGC-1alpha/FNDC5-irisin drive neuronal BDNF transcription.",
+      "citation": "Erickson KI et al. PNAS 2011;108(7):3017-22; Lactate/BDNF reviews (PMC7230639, PMC12537576).",
+      "identifier": "PMC3041121 / PMC7230639",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "Erickson 2011 studied older adults (55-80y); baseline correlation nuances discussed in PMC3088586/PMC3088617, though human aerobic BDNF & hippocampal preservation findings are widely replicated."
+    },
+    {
+      "id": "EVD-MAP-SHORS",
+      "type": "evidence",
+      "name": "Curlik & Shors (2013) MAP Skill Survival of Newborn Neurons",
+      "summary": "Aerobic exercise proliferates newborn hippocampal cells, but effortful novel physical/mental skill learning is required to keep those cells alive and integrated.",
+      "citation": "Curlik DM & Shors TJ. Neuropharmacology 2013 (PMC3445739); PLOS ONE 2013 (PMC3577803).",
+      "identifier": "PMC3445739 / PMC3577803",
+      "evidence_grade": "peer_reviewed_preclinical",
+      "caveat": "Direct cellular survival counts come from adult rodent dentate gyrus models; conceptually converged with human cognitive-motor dual-task training trials."
+    },
+    {
+      "id": "EVD-WM-RT",
+      "type": "evidence",
+      "name": "Liu-Ambrose / Bolandzadeh Resistance Training & Cerebral White Matter RCTs",
+      "summary": "Twice-weekly progressive RT over 12 months slowed white matter hyperintensity progression and increased regional T1w/T2w white matter integrity (p=0.013-0.024) linked to gait speed & executive function.",
+      "citation": "Bolandzadeh et al. 2015; Liu-Ambrose et al. 2023 (PMC10357123, PMID:37483319); 2025 grey-matter review (PMC11843964).",
+      "identifier": "PMC10357123 / PMC3448565",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "Primary RCT cohorts were older adults (65-75y); 2025 evidence (PMC11843964) shows grey-matter volume benefits from RT alone are inconsistent, reinforcing dual Aerobic + RT programming."
+    },
+    {
+      "id": "EVD-GLYMPH-SLEEP",
+      "type": "evidence",
+      "name": "Nedergaard (2013), Human Glymphatic Clearance (2026) & Focal Sleep Spindles (2025)",
+      "summary": "NREM sleep clears amyloid-beta and tau from brain to plasma in humans (Nature Comms 2026); focal Stage 2 sleep spindles spike in trained motor regions to consolidate physical & mental-imagery skills.",
+      "citation": "Xie L et al. Science 2013 (PMC3880190); Nat Commun 2026 (PMC12847902); J Neurosci 2025 (PMC12369929); PMC10374463.",
+      "identifier": "PMC3880190 / PMC12847902 / PMC12369929",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Human glymphatic dynamics rely on plasma biomarker/MRI proxies rather than invasive rodent two-photon imaging; single-night sleep deprivation reliably increases amyloid-beta (PMC10452251)."
+    },
+    {
+      "id": "EVD-THAYER-TRACEY",
+      "type": "evidence",
+      "name": "Thayer Neurovisceral Integration & Tracey Cholinergic Anti-Inflammatory Pathway",
+      "summary": "Resting HRV/vagal tone indexes prefrontal executive function; efferent vagal acetylcholine signaling via alpha7nAChR suppresses peripheral and CNS neuroinflammation.",
+      "citation": "Thayer JF et al. Ann Behav Med 2009 (PMID:19424767, PMC11166260); Pavlov & Tracey (PMC1430829, PMC8705572).",
+      "identifier": "PMID:19424767 / PMC1430829 / PMC8705572",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Most α7nAChR anti-inflammatory causality derives from preclinical and clinical VNS models; non-invasive slow breathing reliably elevates vagal HRV in humans."
+    },
+    {
+      "id": "EVD-LANCET-2024",
+      "type": "evidence",
+      "name": "2024 Lancet Commission on Dementia (14 Modifiable Risk Factors)",
+      "summary": "Up to 45% of dementia cases are linked to 14 modifiable factors including physical inactivity, untreated vision loss, hearing loss, TBI, vascular/LDL risk, and social isolation.",
+      "citation": "Livingston G et al. The Lancet. 2024.",
+      "identifier": "Lancet-Commission-2024",
+      "evidence_grade": "clinical_consensus",
+      "caveat": "Population attributable fractions are epidemiological estimates rather than individual deterministic guarantees."
+    },
+    {
+      "id": "EVD-NECK-HAE",
+      "type": "evidence",
+      "name": "Cervical Strengthening & Concussion Meta-Analysis (Garrett 2023; Fownes-Walpole 2025)",
+      "summary": "2025 BJSM Delphi recommends 2-3x/wk multi-planar neck strengthening/motor control for HAE damping; Garrett 2023 meta-analysis (n=7,625) notes very low prospective certainty for concussion prevention.",
+      "citation": "Garrett JM et al. JOSPT 2023 (PMID:37428807); Fownes-Walpole M et al. BJSM 2025 Delphi.",
+      "identifier": "PMID:37428807",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "CRITICAL BOUNDARY: Pooled prospective correlation is small and non-significant (r=0.08-0.14, I2>90%). Neck training is a low-risk HAE adjunct, NEVER a substitute for helmets, line-picking, or concussion red-flag stops."
+    },
+    {
+      "id": "EVD-VESTIB-2023",
+      "type": "evidence",
+      "name": "Vertical Semicircular Canal Kinematics (RALP / LARP Planes)",
+      "summary": "Defines exact 3D pitch-roll-yaw head orientations (~45 deg yaw + diagonal pitch) activating RALP and LARP vertical canals where physiological VOR gain averages ~0.7-0.8 vs ~0.9 horizontal.",
+      "citation": "Head and vestibular kinematics during vertical semicircular canal impulses (2023); CN IX-XII review (PMC2882282).",
+      "identifier": "PMC10789328 / PMC2882282",
+      "evidence_grade": "peer_reviewed_human_mechanistic",
+      "caveat": "Kinematic measurements from healthy subjects under vHIT; applied as progressive dynamic gaze drills via Z-Health Assess-Reassess."
+    },
+    {
+      "id": "EVD-COACHING-NEUROFASCIAL",
+      "type": "evidence",
+      "name": "Empirical Coaching Synthesis (Cobb / Xie / Heus / Marinovich / Poliquin)",
+      "summary": "Field-tested protocols: Z-Health Assess-Reassess, Xie 2-min elevated toe-roll, Heus Rev6 Six Essentials & <=15s crimp rule, Marinovich SSL switching/ballwork, Poliquin Structural Balance ratios & Wave Loading.",
+      "citation": "Z-Health R-Phase/9S; Xie Athletes Podcast #276; Heus Just Fly #284 & ProBodX (2003); Poliquin Structural Balance (1999) & BFS (2004).",
+      "identifier": "Empirical-8-Masters-Corpus",
+      "evidence_grade": "empirical_coaching_model",
+      "caveat": "Strong biomechanical/neurophysiological plausibility and elite athletic track record, but specific branded ratios, pressure-map percentages, and drill taxonomies lack standalone multi-center RCTs."
+    },
+    {
+      "id": "EVD-HEURISTIC-FIBER-BRAV",
+      "type": "evidence",
+      "name": "Poliquin 85% Fiber-Type Rep Proxy & Braverman Temperament Clusters",
+      "summary": "80-85% 1RM rep test moderately correlates with biopsy fiber type; Braverman profiles serve strictly as behavioral training-adherence preferences.",
+      "citation": "Multiple-rep fiber prediction (PMC8139349 / PMID:34079173); Braverman validity analysis (PMC9987524).",
+      "identifier": "PMC8139349 / PMC9987524",
+      "evidence_grade": "heuristic_with_caveat",
+      "caveat": "PMC9987524 shows Braverman temperament scores do NOT map 1:1 to measured brain neurotransmitter concentrations; PMC8139349 shows rep tests have moderate correlation only—never treat as biopsy or neurochemical diagnosis."
+    },
+
+    {
+      "id": "TNS-01",
+      "type": "tension",
+      "name": "Heavy Strength Lifting vs. Anti-Grinding & Unstable Sequencing",
+      "summary": "Reconciles Poliquin heavy structural loading with Marinovich/Heus anti-co-contraction and dynamic ballwork.",
+      "conflict": "Poliquin demands progressive heavy stable-surface lifts; Marinovich/Heus warn that grinding maximal iron wires antagonist co-contraction.",
+      "resolution": "Sequence unloaded/light unstable sensory & reactive drills BEFORE lifting (BLK-01..BLK-03); execute heavy strength strictly on stable surfaces (BLK-04) stopping 2-3 RIR or using Wave Loading with crisp bar speed."
+    },
+    {
+      "id": "TNS-02",
+      "type": "tension",
+      "name": "Slow Fascial Rolling & Stretching vs. <=15s Collagen Crimp & Skimo RCT",
+      "summary": "Reconciles Schleip/Xie rolling with Heus crimp rule and Haslinger 2018 foam-rolling null result on strength recovery.",
+      "conflict": "Static stretches >15s flatten elastic collagen crimp (Heus), and post-tour foam rolling failed to restore strength in PMC6277900.",
+      "resolution": "Pre-session uses active R-Phase + <=15s dynamic spiral chains (BLK-01..BLK-03); ultra-slow Ruffini shear rolling (~1 cm/s) goes strictly in BLK-06 for sympathetic down-regulation, never as a strength-recovery cure-all."
+    },
+    {
+      "id": "TNS-03",
+      "type": "tension",
+      "name": "Barefoot Footwork vs. Rigid Colorado Ski Boots & MTB Shoes",
+      "summary": "Reconciles barefoot Hyperarch/SSL training with stiff mountain footwear.",
+      "conflict": "Ski boots and clipless MTB shoes restrict toes, tempting athletes to ignore barefoot foot training or jump prematurely into minimalist shoes.",
+      "resolution": "Train barefoot arch-to-glute wiring in BLK-02/BLK-03 so plantar mechanoreceptors still fire glutes inside rigid boots; transition daily shoes to minimalist only after passing the 2-min glute-connected toe-roll."
+    },
+    {
+      "id": "TNS-04",
+      "type": "tension",
+      "name": "Spinal Bracing vs. Gracovetsky Spinal Engine & Heus Relax Back",
+      "summary": "Reconciles McGill/Poliquin neutral bracing with Heus lumbar relaxation and spinal-engine motion.",
+      "conflict": "Chronic bracing tightens lumbar myofibroblasts and freezes TLF glide; relaxing under heavy load invites L5-S1 FRP collapse.",
+      "resolution": "Context-dependent spine control: unloaded decompression + tailbone drop in BLK-01/BLK-02/BLK-06; 360-degree diaphragmatic bracing preserving natural lordosis under load in BLK-04/BLK-05."
+    },
+    {
+      "id": "TNS-05",
+      "type": "tension",
+      "name": "Low-Volume Intervals vs. Multi-Hour Colorado Mountain Endurance",
+      "summary": "Reconciles Bannister low-mileage intervals & Poliquin anti-cardio with alpine stamina.",
+      "conflict": "Chronic grey-zone endurance erodes fast-twitch power; intervals alone lack 4-hour aerobic durability.",
+      "resolution": "Polarized engine in BLK-05: 2x Zone 2 nasal base + 1x crisp Bannister progressive intervals + Week 4 Scottish Climbing play deload."
+    },
+    {
+      "id": "TNS-06",
+      "type": "tension",
+      "name": "Baar 30s Heavy Tendon Isometrics vs. Heus <=15s Elastic Crimp Rule",
+      "summary": "Reconciles long isometric tendon rehab holds with short elastic fascia preservation.",
+      "conflict": "Heus caps elastic fascia holds at <=10-15s; Baar requires 30s heavy overcoming isometrics for irritated tendons.",
+      "resolution": "Target-specific branching: healthy elastic fascia stays <=10-15s dynamic (BLK-02/BLK-03); an irritated tendon temporarily runs Baar's 30s isometric + collagen protocol (<=10 min, >=6h refractory) in BLK-04 until pain-free."
+    },
+    {
+      "id": "TNS-07",
+      "type": "tension",
+      "name": "Internal Body-Map Focus vs. Wulf External Focus & Differential Learning",
+      "summary": "Reconciles Merzenich/Heus internal body awareness with Wulf/Schollhorn external & variable motor learning.",
+      "conflict": "Internal focus repairs smudged maps but constrains automatic speed in trained movers.",
+      "resolution": "Stage-gated progression: Internal Focus in Stage 1 (Months 1-3) -> External Focus in Stage 2 (Months 4-6) -> Differential Learning controlled variability in Stage 3 (Months 7-12) across BLK-01..BLK-03."
+    },
+    {
+      "id": "TNS-08",
+      "type": "tension",
+      "name": "Aerobic Neurogenesis Proliferation vs. Novel Skill Neuron Survival (Brain Longevity)",
+      "summary": "Reconciles pure endurance brain benefits with Curlik-Shors/Merzenich skill-survival science.",
+      "conflict": "Mindless repetitive cardio proliferates hippocampal cells that largely die without novel cognitive-motor challenge; skill drills alone produce less BDNF/vascular perfusion.",
+      "resolution": "Pair BLK-05 aerobic/lactate BDNF proliferation with BLK-01..BLK-03 novel high-attention skill challenges + BLK-04 white-matter resistance training + BLK-07 glymphatic sleep consolidation."
+    },
+
+    {
+      "id": "RSK-L5S1",
+      "type": "risk_gate",
+      "domain_id": "DOM-BODY",
+      "name": "Healed L5-S1 Disc Recurrence & Multifidus Fibrosis Gate",
+      "summary": "Traffic-light autoregulation preventing disc re-herniation while progressively reversing residual multifidus fibrosis and TLF stiffness.",
+      "severity": "critical_stop",
+      "red_flags": [
+        "Sharp focal lumbar pain >3/10",
+        "Mechanical spinal locking or catching",
+        "Pain radiating into buttock, hamstring, calf, or foot",
+        "Numbness, tingling, or lower-limb/foot weakness"
+      ],
+      "mitigation_protocol": "Red = immediate stop + flat pain-free walk + 90/90 decompression + PT/MD referral. Yellow = -30-50% hinge/axial load, keep BLK-01/02/06, favor unilateral/Poolwork. Green = Kaizen progression."
+    },
+    {
+      "id": "RSK-FRP",
+      "type": "risk_gate",
+      "domain_id": "DOM-BODY",
+      "name": "Lumbar Flexion-Relaxation Phenomenon (FRP) Passive-Creep Gate",
+      "summary": "Prevents spinal flexion from crossing the 74-82% threshold where erectors silence and load dumps onto L5-S1 discs/ligaments.",
+      "severity": "high_autoregulate",
+      "red_flags": [
+        "Low-back pump or burning tightness on MTB climbs or skin tracks",
+        "Lumbar rounding during hinges or high-rep fatigued finishers"
+      ],
+      "mitigation_protocol": "Maintain neutral hip-hinge stamina, thoracic extension, zero loaded hinges inside 25-rep lactate finishers, and periodic upright decompression cues."
+    },
+    {
+      "id": "RSK-ALT-SYMP",
+      "type": "risk_gate",
+      "domain_id": "DOM-BRIDGE",
+      "name": "High-Altitude (>=3,500 m) Sympathetic -> Myofibroblast & PFC Drain Gate",
+      "summary": "Counteracts acute hypoxic vagal withdrawal that simultaneously taxes executive cognition and triggers lumbar myofibroblast tightening.",
+      "severity": "high_autoregulate",
+      "red_flags": [
+        "Morning RMSSD >1 SD below 7-day rolling baseline",
+        "Resting HR elevated +5-8 bpm post-alpine exposure",
+        "Unexplained morning lumbar stiffness + brain fog after high-elevation days"
+      ],
+      "mitigation_protocol": "Cap high-altitude intervals 20-30%, mandate post-effort BLK-06 extended-exhale vagal resets (4s/8s) + 90/90 decompression, and drop to Yellow-Day Mode until RMSSD rebounds."
+    },
+    {
+      "id": "RSK-SKIMO-FATIGUE",
+      "type": "risk_gate",
+      "domain_id": "DOM-BODY",
+      "name": "Backcountry Skiing Cumulative Eccentric Deficit (>24h) Gate",
+      "summary": "Accounts for Haslinger 2018 proof that a single tour cuts eccentric quad/hamstring torque -8% and does not recover in 16-20h.",
+      "severity": "moderate_adapt",
+      "red_flags": [
+        "Heavy lower-body lifting scheduled <48h after big vertical ski tour",
+        "Relying on foam rolling to clear post-tour strength deficits"
+      ],
+      "mitigation_protocol": "Enforce Mode 4 In-Season Maintenance (2 short crisp gym days, >=48h post-tour buffer, 2 sets @ 2-3 RIR, zero junk DOMS) + sleep/protein/carb refuel."
+    },
+    {
+      "id": "RSK-R1-SHOULDER",
+      "type": "risk_gate",
+      "domain_id": "DOM-BODY",
+      "name": "R1 Whitewater High-Brace Shoulder Dislocation & Wrist/Elbow Overload Gate",
+      "summary": "Protects top whitewater injury regions (shoulder/scapula, wrist/hand, low back) and single-blade L/R asymmetry.",
+      "severity": "high_autoregulate",
+      "red_flags": [
+        "Seated DB External Rotation 8RM <9.8% of pressing strength",
+        "Anterior shoulder apprehension in abduction/external rotation or forearm tendinopathy"
+      ],
+      "mitigation_protocol": "Prioritize Poliquin ER (>=9.8%), Powell & Trap-3 (10.6%), reverse curls (35-40%), upper-limb nerve sliders, equal L/R unilateral pulling, and Baar 30s isometrics if elbow/cuff flares."
+    },
+    {
+      "id": "RSK-TBI",
+      "type": "risk_gate",
+      "domain_id": "DOM-BRAIN",
+      "name": "Mountain Sport Head Acceleration Event (HAE) & Concussion Stop Gate",
+      "summary": "Non-negotiable brain-protection gate for high-speed skiing, MTB, and Class III-V whitewater impacts.",
+      "severity": "critical_stop",
+      "red_flags": [
+        "Head impact or whiplash followed by headache, dizziness, nausea, or visual blur/double vision",
+        "Photophobia, cognitive fog, balance disruption, mood change, or sleep disturbance post-crash"
+      ],
+      "mitigation_protocol": "IMMEDIATE RED STOP from sport, lifting, and high-speed VOR; seek qualified concussion clinician evaluation and graduated clinical return-to-play. Prevent via helmets, Cobb visual-vestibular line-picking, and 2x/wk multi-planar neck motor control."
+    },
+
+    {
+      "id": "BLK-01",
+      "type": "session_block",
+      "order": 1,
+      "name": "Block 1: Neuro-Sensory & Cranial Prime",
+      "duration_min": "5-8 min",
+      "summary": "Phone-free ACh-gated Assess -> Drill -> Reassess calibration of visual, vestibular (Horizontal + RALP/LARP), cranial nerves (V/X/XI), nerve sliders, and R-Phase joint maps."
+    },
+    {
+      "id": "BLK-02",
+      "type": "session_block",
+      "order": 2,
+      "name": "Block 2: Foot-to-Glute Tensegrity & Axial Decompression",
+      "duration_min": "5-8 min",
+      "summary": "Barefoot windlass arch-to-glute lock (elevated toe-rolls, 4-pos slant board emphasizing arch downhill) + Rev6 Six Essentials axial lengthening and pelvic-floor integration."
+    },
+    {
+      "id": "BLK-03",
+      "type": "session_block",
+      "order": 3,
+      "name": "Block 3: Elasticity, Novel Reactivity & Skill Survival",
+      "duration_min": "5-10 min",
+      "summary": "2-3 non-consecutive days/wk: Schleip ninja bounce & <=15s spiral flows, Marinovich rapid contract-relax switching/ballwork, Verkhoshansky staged plyometrics, and novel cognitive-motor dual tasks."
+    },
+    {
+      "id": "BLK-04",
+      "type": "session_block",
+      "order": 4,
+      "name": "Block 4: Structural Balance, White-Matter Strength & Tendon Load",
+      "duration_min": "20-30 min",
+      "summary": "Stable-surface unilateral-first Poliquin structural balance (4-digit tempos, 2-3 RIR, Stage 2-3 Wave Loading), multi-planar cervical control, and conditional Baar 30s tendon isometrics."
+    },
+    {
+      "id": "BLK-05",
+      "type": "session_block",
+      "order": 5,
+      "name": "Block 5: Polarized Engine & BDNF/Lactate Conditioning",
+      "duration_min": "10-45 min",
+      "summary": "Bannister polarized Zone 2 nasal aerobic floor (2x/wk) + crisp repeatable progressive intervals (1x/wk) driving VO2max, Central Governor expansion, and hippocampal BDNF/lactate-irisin signaling."
+    },
+    {
+      "id": "BLK-06",
+      "type": "session_block",
+      "order": 6,
+      "name": "Block 6: Fascial Rehydration & Vagal/Prefrontal Reset",
+      "duration_min": "4-6 min",
+      "summary": "Targeted slow-shear Ruffini rolling (~1 cm/s on tight zones) + 90/90 supine decompression + extended-exhale nasal breathing (4s/8s) to boost HRV, calm neuroinflammation, and relax lumbar myofibroblasts."
+    },
+    {
+      "id": "BLK-07",
+      "type": "session_block",
+      "order": 7,
+      "name": "Block 7: Overnight Glymphatic Wash, Sleep Spindles & Collagen Repair",
+      "duration_min": "7.5-9 hours nightly",
+      "summary": "Protected NREM slow-wave sleep & Stage 2 focal sleep spindles clearing brain amyloid-beta/tau, cementing daytime motor/imagery learning, and preserving nocturnal GH connective-tissue repair."
+    },
+
+    {
+      "id": "SPT-SKI",
+      "type": "sport_domain",
+      "name": "Colorado Backcountry Skiing",
+      "summary": "Multi-hour high-altitude uphill skinning (9,000-13,000 ft) paired with intense eccentric downhill braking over variable snow under heavy packs.",
+      "primary_demands": [
+        "High-altitude Zone 2 aerobic stamina and sympathetic recovery",
+        "Eccentric VMO/quad and fast-twitch hamstring durability",
+        "RALP/LARP 3D vestibular gaze stability and rapid hazard scanning",
+        "Foot-to-glute transfer inside rigid boots & neutral pack-carry spine control"
+      ]
+    },
+    {
+      "id": "SPT-R1",
+      "type": "sport_domain",
+      "name": "R1 Solo Whitewater Rafting",
+      "summary": "Class III-V single-blade paddling combining violent unpredictable water perturbations, contralateral TLF diagonal power strokes, high-brace shoulder loads, and 20-90s anaerobic bursts.",
+      "primary_demands": [
+        "High-brace shoulder external rotator/scapular stability & wrist/forearm endurance",
+        "Contralateral glute-to-lat TLF spiral torque without lumbar shear",
+        "3D vestibular/pelvic reactivity & crisp calm decision-making under adrenaline",
+        "Bilateral symmetry training offsetting single-blade torque bias"
+      ]
+    },
+    {
+      "id": "SPT-MTB",
+      "type": "sport_domain",
+      "name": "Colorado Mountain Biking",
+      "summary": "Front-Range and alpine sustained climbs paired with prolonged hinged attack-position descents demanding chatter absorption and rapid visual line-picking.",
+      "primary_demands": [
+        "Hip-hinge posterior-chain endurance staying below 74-82% FRP lumbar flexion cliff",
+        "Near-far visual accommodation (Hart Chart/Brock String) + metronome VOR under helmet chatter",
+        "Eccentric upper/lower shock absorption & grip/forearm stamina",
+        "High-speed crash/HAE cranio-cervical vigilance"
+      ]
+    },
+
+    {
+      "id": "VP-SESSION",
+      "type": "viewpoint",
+      "name": "6-Block + Overnight Session Viewpoint",
+      "summary": "Projects the canonical ontology into executable daily workouts enforcing sequential neurological hierarchy and simultaneous Brain + Body coverage.",
+      "stakeholder": "Athlete & AI Coach (daily execution)",
+      "concerns": [
+        "Block sequencing (sensory -> foot/axial -> elastic -> stable strength -> engine -> vagal -> sleep)",
+        "Simultaneous Brain and Body stimulus per session",
+        "Explicit tempos, RIR, and Assess-Reassess grading"
+      ],
+      "included_node_types": ["session_block", "biological_system", "lineage", "risk_gate"]
+    },
+    {
+      "id": "VP-BRAIN-LONGEVITY",
+      "type": "viewpoint",
+      "name": "Brain Health & Cognitive Longevity Audit Viewpoint",
+      "summary": "Audits weekly training plans to guarantee all 7 DOM-BRAIN pillars meet Minimum Effective Dose alongside somatic training.",
+      "stakeholder": "Athlete prioritizing lifelong cognitive health equally with physical performance",
+      "concerns": [
+        "Aerobic/lactate neurogenesis + novel skill neuron survival parity",
+        "Progressive RT white-matter preservation",
+        "Sensory-cranial maintenance, vagal HRV/anti-neuroinflammation, glymphatic sleep, and TBI/HAE defense"
+      ],
+      "included_node_types": ["domain", "biological_system", "session_block", "evidence", "risk_gate"]
+    },
+    {
+      "id": "VP-L5S1-SAFETY",
+      "type": "viewpoint",
+      "name": "L5-S1 Spine & Concussion Safety Gate Viewpoint",
+      "summary": "Projects all critical safety invariants, Red/Yellow/Green rules, FRP flexion guards, altitude myofibroblast countermeasures, and HAE stop protocols.",
+      "stakeholder": "Athlete with healed L5-S1 history & mountain impact exposure",
+      "concerns": [
+        "Zero loaded end-range lumbar flexion or FRP creep",
+        "Red/Yellow/Green L5-S1 and Concussion autoregulation",
+        "Evidence-honest clinical scope boundaries"
+      ],
+      "included_node_types": ["risk_gate", "biological_system", "evidence", "tension"]
+    },
+    {
+      "id": "VP-COLORADO-TRANSFER",
+      "type": "viewpoint",
+      "name": "Colorado Mountain Sport Transfer Viewpoint",
+      "summary": "Maps epidemiological risks and biomechanical/cognitive demands of Skiing, R1 Rafting, and MTB directly to training blocks and seasonal blocks.",
+      "stakeholder": "Multi-sport Colorado mountain athlete",
+      "concerns": [
+        "Sport-specific injury prevention (ACL, high-brace shoulder, MTB FRP, Skimo >24h fatigue)",
+        "4-season Colorado calendar pivots"
+      ],
+      "included_node_types": ["sport_domain", "biological_system", "risk_gate", "session_block"]
+    },
+    {
+      "id": "VP-PERIODIZATION",
+      "type": "viewpoint",
+      "name": "12-Month Progression & Versatile Mode Viewpoint",
+      "summary": "Projects Stage 1->3 progression gatekeepers, motor-focus shifts, Poliquin Wave/6-12-25 scaling, and all 7 versatile coaching modes.",
+      "stakeholder": "Long-term athlete progressing from foundation to peak transfer",
+      "concerns": [
+        "Earned gatekeepers before Stage 3 shock/heavy loading",
+        "Travel, In-Season, Taper, and Tendon-Flare adaptations"
+      ],
+      "included_node_types": ["session_block", "tension", "lineage", "risk_gate"]
+    }
+  ],
+  "edges": [
+    {"id": "E-001", "predicate": "BELONGS_TO", "source": "SYS-BRN-NEUROGEN", "target": "DOM-BRAIN", "evidence_ids": ["EVD-ERICKSON-BDNF"], "rationale": "Hippocampal neurogenesis and BDNF/myokine signaling are core structural pillars of brain longevity."},
+    {"id": "E-002", "predicate": "BELONGS_TO", "source": "SYS-BRN-PLAST", "target": "DOM-BRAIN", "evidence_ids": ["EVD-MERZ-2014", "EVD-MAP-SHORS"], "rationale": "Neuromodulatory cortical plasticity and novel skill survival preserve adaptable adult brain networks."},
+    {"id": "E-003", "predicate": "BELONGS_TO", "source": "SYS-BRN-SENSORY", "target": "DOM-BRAIN", "evidence_ids": ["EVD-LANCET-2024", "EVD-VESTIB-2023"], "rationale": "Sensory-cranial acuity maintains high-fidelity input bandwidth and long-term cognitive reserve."},
+    {"id": "E-004", "predicate": "BELONGS_TO", "source": "SYS-BRN-WM", "target": "DOM-BRAIN", "evidence_ids": ["EVD-WM-RT"], "rationale": "Cerebral white-matter integrity sustains processing speed, gait control, and executive function."},
+    {"id": "E-005", "predicate": "BELONGS_TO", "source": "SYS-BRN-AUTONOMIC", "target": "DOM-BRAIN", "evidence_ids": ["EVD-THAYER-TRACEY", "EVD-BANNISTER-NOAKES"], "rationale": "Prefrontal-vagal integration governs executive self-regulation, pacing, and central neuroinflammation."},
+    {"id": "E-006", "predicate": "BELONGS_TO", "source": "SYS-BRN-GLYMPH", "target": "DOM-BRAIN", "evidence_ids": ["EVD-GLYMPH-SLEEP"], "rationale": "Overnight glymphatic clearance and sleep spindles clear metabolic waste and stabilize memory."},
+    {"id": "E-007", "predicate": "BELONGS_TO", "source": "SYS-BRN-TBI", "target": "DOM-BRAIN", "evidence_ids": ["EVD-NECK-HAE", "EVD-LANCET-2024"], "rationale": "Protecting the brain from repeated head accelerations is essential for mountain-sport cognitive longevity."},
+
+    {"id": "E-008", "predicate": "BELONGS_TO", "source": "SYS-BDY-FASCIA", "target": "DOM-BODY", "evidence_ids": ["EVD-SCHLEIP-2019", "EVD-TLF-2021"], "rationale": "Fascial elasticity, mechanoreception, and TLF glide underpin somatic resilience."},
+    {"id": "E-009", "predicate": "BELONGS_TO", "source": "SYS-BDY-TENSEG", "target": "DOM-BODY", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Foot-to-glute windlass tensegrity and pelvic-floor coupling unify ground-reaction force transmission."},
+    {"id": "E-010", "predicate": "BELONGS_TO", "source": "SYS-BDY-SPINE", "target": "DOM-BODY", "evidence_ids": ["EVD-BJSM-2018", "EVD-FRP-LBP"], "rationale": "Axial decompression, multifidus integrity, and dynamic neutral lordosis safeguard L5-S1."},
+    {"id": "E-011", "predicate": "BELONGS_TO", "source": "SYS-BDY-TENDON", "target": "DOM-BODY", "evidence_ids": ["EVD-BAAR-2017"], "rationale": "Collagen turnover and isometric stress-relaxation protect load-bearing mountain tendons."},
+    {"id": "E-012", "predicate": "BELONGS_TO", "source": "SYS-BDY-STRUCT", "target": "DOM-BODY", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Balanced fixator strength, antagonist relaxation, and staged RFD drive durable athletic output."},
+    {"id": "E-013", "predicate": "BELONGS_TO", "source": "SYS-BDY-CARDIO", "target": "DOM-BODY", "evidence_ids": ["EVD-BANNISTER-NOAKES", "EVD-SKIMO-2018"], "rationale": "Polarized aerobic/anaerobic capacity and altitude recovery power multi-hour Colorado pursuits."},
+
+    {"id": "E-014", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-NEUROGEN", "target": "EVD-ERICKSON-BDNF", "rationale": "Grounded in Erickson 2011 hippocampal RCT and lactate/PGC-1alpha/irisin BDNF pathway reviews."},
+    {"id": "E-015", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-PLAST", "target": "EVD-MERZ-2014", "rationale": "Grounded in Merzenich 2014 adult plasticity neuromodulation review."},
+    {"id": "E-016", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-PLAST", "target": "EVD-MAP-SHORS", "rationale": "Grounded in Curlik & Shors MAP skill-driven hippocampal cell survival evidence."},
+    {"id": "E-017", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-PLAST", "target": "EVD-MOTOR-2022", "rationale": "Grounded in Wulf External Focus and Schollhorn Differential Learning ACL/motor RCTs."},
+    {"id": "E-018", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-SENSORY", "target": "EVD-VESTIB-2023", "rationale": "Grounded in 3D RALP/LARP semicircular canal kinematics and cranial nerve neuroanatomy."},
+    {"id": "E-019", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-SENSORY", "target": "EVD-LANCET-2024", "rationale": "Grounded in 2024 Lancet Commission linking sensory preservation and activity to dementia prevention."},
+    {"id": "E-020", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-WM", "target": "EVD-WM-RT", "rationale": "Grounded in Liu-Ambrose / Bolandzadeh 12-month progressive RT white-matter MRI RCTs."},
+    {"id": "E-021", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-AUTONOMIC", "target": "EVD-THAYER-TRACEY", "rationale": "Grounded in Neurovisceral Integration and Cholinergic Anti-Inflammatory Pathway mechanisms."},
+    {"id": "E-022", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-AUTONOMIC", "target": "EVD-ALT-HRV-2026", "rationale": "Grounded in 2026 PRISMA meta-analysis of high-altitude vagal withdrawal."},
+    {"id": "E-023", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-GLYMPH", "target": "EVD-GLYMPH-SLEEP", "rationale": "Grounded in Xie/Nedergaard 2013, 2026 human glymphatic clearance, and 2025 focal sleep spindle studies."},
+    {"id": "E-024", "predicate": "SUPPORTED_BY", "source": "SYS-BRN-TBI", "target": "EVD-NECK-HAE", "rationale": "Grounded in BJSM 2025 Delphi consensus and balanced by Garrett 2023 prospective meta-analysis caveat."},
+    {"id": "E-025", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-FASCIA", "target": "EVD-SCHLEIP-2019", "rationale": "Grounded in Schleip 2019 human lumbar myofibroblast density and contractility study."},
+    {"id": "E-026", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-FASCIA", "target": "EVD-TLF-2021", "rationale": "Grounded in Sinhorim & Schleip 2021 TLF nociception and shear-strain synthesis."},
+    {"id": "E-027", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-TENSEG", "target": "EVD-COACHING-NEUROFASCIAL", "rationale": "Grounded in Xie/Heus empirical foot-to-glute coaching corpus with explicit BJSM evidence boundary."},
+    {"id": "E-028", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-SPINE", "target": "EVD-BJSM-2018", "rationale": "Grounded in 2018 BJSM consensus on reversing post-disc multifidus atrophy and fibrosis."},
+    {"id": "E-029", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-SPINE", "target": "EVD-FRP-LBP", "rationale": "Grounded in human lumbar Flexion-Relaxation Phenomenon and loaded erector-spasm studies."},
+    {"id": "E-030", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-TENDON", "target": "EVD-BAAR-2017", "rationale": "Grounded in Shaw/Baar collagen synthesis and tendon stress-relaxation mechanobiology."},
+    {"id": "E-031", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-STRUCT", "target": "EVD-COACHING-NEUROFASCIAL", "rationale": "Grounded in Poliquin/Marinovich/Verkhoshansky structural balance and RFD frameworks."},
+    {"id": "E-032", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-STRUCT", "target": "EVD-HEURISTIC-FIBER-BRAV", "rationale": "Incorporates fiber-rep and Braverman heuristics with explicit PMC8139349/PMC9987524 caveats."},
+    {"id": "E-033", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-CARDIO", "target": "EVD-BANNISTER-NOAKES", "rationale": "Grounded in Bannister 1954 physiology and Noakes Central Governor model."},
+    {"id": "E-034", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-CARDIO", "target": "EVD-SKIMO-2018", "rationale": "Grounded in Haslinger 2018 ski-touring cumulative fatigue RCT."},
+
+    {"id": "E-035", "predicate": "TARGETS", "source": "BLK-01", "target": "SYS-BRN-SENSORY", "evidence_ids": ["EVD-VESTIB-2023", "EVD-LANCET-2024"], "rationale": "Block 1 trains visual, vestibular (RALP/LARP), cranial nerves, and proprioceptive maps daily."},
+    {"id": "E-036", "predicate": "TARGETS", "source": "BLK-01", "target": "SYS-BRN-PLAST", "evidence_ids": ["EVD-MERZ-2014"], "rationale": "Phone-free focused Assess-Reassess drills open ACh/NA/DA plasticity gates cleanly."},
+    {"id": "E-037", "predicate": "TARGETS", "source": "BLK-01", "target": "SYS-BRN-TBI", "evidence_ids": ["EVD-NECK-HAE"], "rationale": "Block 1 integrates CN XI and cervical proprioceptive motor control + visual hazard tracking."},
+    {"id": "E-038", "predicate": "TARGETS", "source": "BLK-02", "target": "SYS-BDY-TENSEG", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Block 2 wires barefoot arch-to-glute tensegrity and pelvic-floor integration."},
+    {"id": "E-039", "predicate": "TARGETS", "source": "BLK-02", "target": "SYS-BDY-SPINE", "evidence_ids": ["EVD-BJSM-2018"], "rationale": "Block 2 executes Rev6 axial decompression and lowers chronic lumbar guarding."},
+    {"id": "E-040", "predicate": "TARGETS", "source": "BLK-03", "target": "SYS-BDY-FASCIA", "evidence_ids": ["EVD-SCHLEIP-2019"], "rationale": "Block 3 trains ninja elastic recoil and <=15s dynamic spiral chains with 48-72h spacing."},
+    {"id": "E-041", "predicate": "TARGETS", "source": "BLK-03", "target": "SYS-BDY-STRUCT", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Block 3 trains Marinovich relaxation switching and Verkhoshansky staged plyometrics."},
+    {"id": "E-042", "predicate": "TARGETS", "source": "BLK-03", "target": "SYS-BRN-PLAST", "evidence_ids": ["EVD-MAP-SHORS", "EVD-MOTOR-2022"], "rationale": "Novel complex reactivity and Stage 3 variability provide the MAP skill stimulus that rescues newborn neurons."},
+    {"id": "E-043", "predicate": "TARGETS", "source": "BLK-04", "target": "SYS-BDY-STRUCT", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Block 4 executes Poliquin structural balance, 4-digit tempos, and Stage 2-3 Wave Loading."},
+    {"id": "E-044", "predicate": "TARGETS", "source": "BLK-04", "target": "SYS-BDY-SPINE", "evidence_ids": ["EVD-BJSM-2018", "EVD-FRP-LBP"], "rationale": "Progressive neutral hinges, carries, and McGill Big-3 reverse post-disc multifidus fibrosis and prevent FRP."},
+    {"id": "E-045", "predicate": "TARGETS", "source": "BLK-04", "target": "SYS-BDY-TENDON", "evidence_ids": ["EVD-BAAR-2017"], "rationale": "Slow eccentrics and conditional Baar 30s heavy isometrics remodel load-bearing tendons."},
+    {"id": "E-046", "predicate": "TARGETS", "source": "BLK-04", "target": "SYS-BRN-WM", "evidence_ids": ["EVD-WM-RT"], "rationale": "Twice-weekly progressive resistance training preserves cerebral white-matter integrity and executive function."},
+    {"id": "E-047", "predicate": "TARGETS", "source": "BLK-04", "target": "SYS-BRN-TBI", "evidence_ids": ["EVD-NECK-HAE"], "rationale": "Integrates 2x/wk multi-planar submax cervical isometric/eccentric strength for mountain HAE damping."},
+    {"id": "E-048", "predicate": "TARGETS", "source": "BLK-05", "target": "SYS-BDY-CARDIO", "evidence_ids": ["EVD-BANNISTER-NOAKES"], "rationale": "Block 5 builds polarized Zone 2 base and repeatable Bannister interval power."},
+    {"id": "E-049", "predicate": "TARGETS", "source": "BLK-05", "target": "SYS-BRN-NEUROGEN", "evidence_ids": ["EVD-ERICKSON-BDNF"], "rationale": "Zone 2 aerobic perfusion and crisp interval lactate pulses drive hippocampal BDNF and irisin neurogenesis."},
+    {"id": "E-050", "predicate": "TARGETS", "source": "BLK-06", "target": "SYS-BRN-AUTONOMIC", "evidence_ids": ["EVD-THAYER-TRACEY", "EVD-ALT-HRV-2026"], "rationale": "Extended-exhale vagal resets elevate RMSSD, supporting PFC executive function and anti-neuroinflammation."},
+    {"id": "E-051", "predicate": "TARGETS", "source": "BLK-06", "target": "SYS-BDY-FASCIA", "evidence_ids": ["EVD-SCHLEIP-2019", "EVD-TLF-2021"], "rationale": "Ultra-slow Ruffini rolling and vagal down-regulation quiet sympathetic lumbar myofibroblast tension."},
+    {"id": "E-052", "predicate": "TARGETS", "source": "BLK-07", "target": "SYS-BRN-GLYMPH", "evidence_ids": ["EVD-GLYMPH-SLEEP"], "rationale": "7.5-9h protected NREM sleep clears amyloid-beta/tau and runs focal motor-cortex sleep spindles."},
+    {"id": "E-053", "predicate": "TARGETS", "source": "BLK-07", "target": "SYS-BDY-TENDON", "evidence_ids": ["EVD-BAAR-2017", "EVD-COACHING-NEUROFASCIAL"], "rationale": "Protected overnight sleep + 2-4h pre-sleep fasting supports GH-mediated collagen remodeling."},
+
+    {"id": "E-054", "predicate": "COUPLES_TO", "source": "SYS-BDY-CARDIO", "target": "SYS-BRN-NEUROGEN", "coupling_mechanism": "MYOKINE_FUELS", "evidence_ids": ["EVD-ERICKSON-BDNF"], "rationale": "Aerobic and lactate-pulsed muscle contraction drives PGC-1alpha/irisin and MCT2 lactate across the BBB to elevate hippocampal BDNF."},
+    {"id": "E-055", "predicate": "COUPLES_TO", "source": "SYS-BRN-PLAST", "target": "SYS-BRN-NEUROGEN", "coupling_mechanism": "SURVIVAL_GATES", "evidence_ids": ["EVD-MAP-SHORS"], "rationale": "Novel effortful physical skill learning rescues exercise-proliferated hippocampal neurons from programmed cell death."},
+    {"id": "E-056", "predicate": "COUPLES_TO", "source": "SYS-BRN-AUTONOMIC", "target": "SYS-BDY-FASCIA", "coupling_mechanism": "VAGAL_DAMPENS", "evidence_ids": ["EVD-THAYER-TRACEY", "EVD-SCHLEIP-2019"], "rationale": "High vagal tone simultaneously suppresses CNS neuroinflammation (alpha7nAChR) and prevents sympathetic TGF-beta1 lumbar myofibroblast tightening."},
+    {"id": "E-057", "predicate": "COUPLES_TO", "source": "SYS-BRN-SENSORY", "target": "SYS-BDY-STRUCT", "coupling_mechanism": "THREAT_GOVERNS", "evidence_ids": ["EVD-BANNISTER-NOAKES", "EVD-COACHING-NEUROFASCIAL"], "rationale": "Sensory blur, pain, or weak fixators fill the Threat Bucket / Central Governor, neurally inhibiting prime-mover strength and pacing."},
+    {"id": "E-058", "predicate": "COUPLES_TO", "source": "SYS-BRN-GLYMPH", "target": "SYS-BDY-TENDON", "coupling_mechanism": "SLEEP_CONSOLIDATES", "evidence_ids": ["EVD-GLYMPH-SLEEP"], "rationale": "Protected deep NREM sleep simultaneously clears brain amyloid/tau, consolidates focal motor spindles, and supports overnight collagen/GH recovery."},
+    {"id": "E-059", "predicate": "COUPLES_TO", "source": "SYS-BDY-TENSEG", "target": "SYS-BRN-SENSORY", "coupling_mechanism": "MECHANORECEPTOR_INFORMS", "evidence_ids": ["EVD-TLF-2021", "EVD-COACHING-NEUROFASCIAL"], "rationale": "Plantar and TLF mechanoreceptors continuously stream afferent state into somatosensory cortex and spinocerebellum."},
+    {"id": "E-060", "predicate": "COUPLES_TO", "source": "SYS-BDY-STRUCT", "target": "SYS-BRN-WM", "coupling_mechanism": "WHITE_MATTER_PRESERVES", "evidence_ids": ["EVD-WM-RT"], "rationale": "Progressive resistance training preserves cerebral white-matter microstructure and small-vessel vascular health."},
+    {"id": "E-061", "predicate": "COUPLES_TO", "source": "SYS-BDY-CARDIO", "target": "SYS-BRN-AUTONOMIC", "coupling_mechanism": "ALTITUDE_STRESSES", "evidence_ids": ["EVD-ALT-HRV-2026"], "rationale": "Acute high-altitude mountain exertion (>=3,500 m) induces vagal withdrawal that requires explicit autonomic recovery."},
+
+    {"id": "E-062", "predicate": "INFORMS", "source": "MST-01", "target": "SYS-BRN-PLAST", "evidence_ids": ["EVD-MERZ-2014"], "rationale": "Merzenich defines the ACh/NA/DA neuromodulatory rules and anti-smudging discipline."},
+    {"id": "E-063", "predicate": "INFORMS", "source": "MST-02", "target": "SYS-BRN-SENSORY", "evidence_ids": ["EVD-VESTIB-2023", "EVD-COACHING-NEUROFASCIAL"], "rationale": "Cobb operationalizes the Visual > Vestibular > Proprioceptive hierarchy and Assess-Reassess loop."},
+    {"id": "E-064", "predicate": "INFORMS", "source": "MST-03", "target": "SYS-BDY-FASCIA", "evidence_ids": ["EVD-SCHLEIP-2019", "EVD-BJSM-2018"], "rationale": "Schleip grounds myofibroblast biology, mechanoreceptors, and 6 Fascial Fitness principles."},
+    {"id": "E-065", "predicate": "INFORMS", "source": "MST-04", "target": "SYS-BDY-TENSEG", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Xie defines active forefoot/windlass foot-to-glute connection and elevated toe-roll diagnostic."},
+    {"id": "E-066", "predicate": "INFORMS", "source": "MST-05", "target": "SYS-BDY-SPINE", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Heus defines Rev6 axial decompression, pelvic-floor link, and <=15s collagen crimp rule."},
+    {"id": "E-067", "predicate": "INFORMS", "source": "MST-06", "target": "SYS-BDY-STRUCT", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Marinovich defines relaxation switching, dynamic ballwork, and zero-impact Poolwork."},
+    {"id": "E-068", "predicate": "INFORMS", "source": "MST-07", "target": "SYS-BDY-STRUCT", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL", "EVD-HEURISTIC-FIBER-BRAV"], "rationale": "Poliquin defines structural balance ratios, 4-digit tempos, Wave Loading, and 6-12-25."},
+    {"id": "E-069", "predicate": "INFORMS", "source": "MST-08", "target": "SYS-BDY-CARDIO", "evidence_ids": ["EVD-BANNISTER-NOAKES"], "rationale": "Bannister grounds brain-governed endurance, repeatable progressive intervals, and play tapers."},
+    {"id": "E-070", "predicate": "INFORMS", "source": "MST-09", "target": "SYS-BDY-SPINE", "evidence_ids": ["EVD-BJSM-2018"], "rationale": "Gracovetsky defines dynamic lordotic torque transfer and lumbodorsal load sharing."},
+    {"id": "E-071", "predicate": "INFORMS", "source": "MST-10", "target": "BLK-03", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Verkhoshansky governs 3-stage plyometric progression from absorption to gatekept shock."},
+    {"id": "E-072", "predicate": "INFORMS", "source": "MST-11", "target": "SYS-BDY-TENDON", "evidence_ids": ["EVD-BAAR-2017"], "rationale": "Baar defines 10-min tendon ceiling, 6h refractory period, collagen timing, and 30s isometrics."},
+    {"id": "E-073", "predicate": "INFORMS", "source": "MST-12", "target": "SYS-BRN-PLAST", "evidence_ids": ["EVD-MOTOR-2022", "EVD-GLYMPH-SLEEP"], "rationale": "Wulf/Schollhorn and sleep-spindle science govern staged motor focus and overnight consolidation."},
+    {"id": "E-074", "predicate": "INFORMS", "source": "MST-13", "target": "SYS-BRN-NEUROGEN", "evidence_ids": ["EVD-ERICKSON-BDNF", "EVD-MAP-SHORS", "EVD-WM-RT", "EVD-LANCET-2024"], "rationale": "Integrates aerobic BDNF, MAP skill survival, RT white-matter preservation, and Lancet prevention."},
+    {"id": "E-075", "predicate": "INFORMS", "source": "MST-14", "target": "SYS-BRN-GLYMPH", "evidence_ids": ["EVD-GLYMPH-SLEEP", "EVD-THAYER-TRACEY"], "rationale": "Integrates human glymphatic clearance, neurovisceral HRV, and cholinergic anti-inflammatory signaling."},
+
+    {"id": "E-076", "predicate": "RESOLVED_BY", "source": "TNS-01", "target": "BLK-04", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Heavy lifts stay on stable surfaces after neuro priming, stopping 2-3 RIR or via Wave Loading."},
+    {"id": "E-077", "predicate": "RESOLVED_BY", "source": "TNS-02", "target": "BLK-06", "evidence_ids": ["EVD-SKIMO-2018", "EVD-SCHLEIP-2019"], "rationale": "Slow Ruffini shear rolling is placed in Block 6 for autonomic tone, never pre-lift static stretching or post-tour strength cure."},
+    {"id": "E-078", "predicate": "RESOLVED_BY", "source": "TNS-03", "target": "BLK-02", "evidence_ids": ["EVD-COACHING-NEUROFASCIAL"], "rationale": "Barefoot arch-glute priming happens in Block 2 before gradual footwear transition."},
+    {"id": "E-079", "predicate": "RESOLVED_BY", "source": "TNS-04", "target": "BLK-02", "evidence_ids": ["EVD-BJSM-2018", "EVD-FRP-LBP"], "rationale": "Unloaded axial decompression in Block 2 balances 360-degree neutral bracing under load in Block 4."},
+    {"id": "E-080", "predicate": "RESOLVED_BY", "source": "TNS-05", "target": "BLK-05", "evidence_ids": ["EVD-BANNISTER-NOAKES"], "rationale": "Polarized Zone 2 + crisp Bannister intervals resolve endurance vs power interference."},
+    {"id": "E-081", "predicate": "RESOLVED_BY", "source": "TNS-06", "target": "BLK-04", "evidence_ids": ["EVD-BAAR-2017"], "rationale": "Healthy fascia obeys <=15s crimp rule; flared tendons branch temporarily to Baar 30s overcoming isometrics."},
+    {"id": "E-082", "predicate": "RESOLVED_BY", "source": "TNS-07", "target": "BLK-03", "evidence_ids": ["EVD-MOTOR-2022", "EVD-MERZ-2014"], "rationale": "Motor focus shifts progressively from Internal (Stage 1) -> External (Stage 2) -> Differential (Stage 3)."},
+    {"id": "E-083", "predicate": "RESOLVED_BY", "source": "TNS-08", "target": "BLK-05", "evidence_ids": ["EVD-ERICKSON-BDNF", "EVD-MAP-SHORS"], "rationale": "Combining Block 5 aerobic/lactate proliferation with Block 1-3 novel skill learning maximizes brain longevity."},
+
+    {"id": "E-084", "predicate": "EXPOSES_TO", "source": "SPT-SKI", "target": "RSK-SKIMO-FATIGUE", "evidence_ids": ["EVD-SKIMO-2018"], "rationale": "Single ski tour causes -8% eccentric torque deficit lasting >24h."},
+    {"id": "E-085", "predicate": "EXPOSES_TO", "source": "SPT-SKI", "target": "RSK-ALT-SYMP", "evidence_ids": ["EVD-ALT-HRV-2026"], "rationale": "Colorado touring routinely exceeds 3,500 m triggering acute vagal withdrawal."},
+    {"id": "E-086", "predicate": "EXPOSES_TO", "source": "SPT-SKI", "target": "RSK-TBI", "evidence_ids": ["EVD-NECK-HAE"], "rationale": "Steep variable snow, trees, and high-speed falls expose skiers to HAEs/concussion."},
+    {"id": "E-087", "predicate": "EXPOSES_TO", "source": "SPT-R1", "target": "RSK-R1-SHOULDER", "evidence_ids": ["EVD-R1-FIORE"], "rationale": "High-brace whitewater maneuvers drive acute anterior shoulder dislocations and wrist/elbow strain."},
+    {"id": "E-088", "predicate": "EXPOSES_TO", "source": "SPT-R1", "target": "RSK-L5S1", "evidence_ids": ["EVD-R1-FIORE", "EVD-TLF-2021"], "rationale": "Seated single-blade rotational torque loads L5-S1 if thoracic spine and hips lack mobility."},
+    {"id": "E-089", "predicate": "EXPOSES_TO", "source": "SPT-R1", "target": "RSK-TBI", "evidence_ids": ["EVD-NECK-HAE"], "rationale": "Class III-V river rocks, flips, and hydraulics create impact/whiplash HAE risk."},
+    {"id": "E-090", "predicate": "EXPOSES_TO", "source": "SPT-MTB", "target": "RSK-FRP", "evidence_ids": ["EVD-FRP-LBP"], "rationale": "Prolonged MTB climbs/descents drive lumbar flexion into 74-82% FRP passive-tissue creep."},
+    {"id": "E-091", "predicate": "EXPOSES_TO", "source": "SPT-MTB", "target": "RSK-TBI", "evidence_ids": ["EVD-NECK-HAE"], "rationale": "Over-the-bars MTB crashes carry high concussion and cervical HAE risk."},
+
+    {"id": "E-092", "predicate": "MITIGATES", "source": "BLK-04", "target": "RSK-L5S1", "evidence_ids": ["EVD-BJSM-2018"], "rationale": "Spine-sparing unilateral loading, neutral hinges, and carries rebuild multifidus capacity."},
+    {"id": "E-093", "predicate": "MITIGATES", "source": "BLK-04", "target": "RSK-FRP", "evidence_ids": ["EVD-FRP-LBP"], "rationale": "Kickstand RDLs and elevated hinges build pure hip-hinge endurance below the FRP cliff."},
+    {"id": "E-094", "predicate": "MITIGATES", "source": "BLK-06", "target": "RSK-ALT-SYMP", "evidence_ids": ["EVD-ALT-HRV-2026", "EVD-SCHLEIP-2019"], "rationale": "Post-alpine vagal breathing and 90/90 decompression counter sympathetic myofibroblast tightening."},
+    {"id": "E-095", "predicate": "MITIGATES", "source": "BLK-07", "target": "RSK-SKIMO-FATIGUE", "evidence_ids": ["EVD-SKIMO-2018", "EVD-GLYMPH-SLEEP"], "rationale": "Protected sleep plus >=48h gym spacing restores eccentric torque rather than relying on foam rolling."},
+    {"id": "E-096", "predicate": "MITIGATES", "source": "BLK-04", "target": "RSK-R1-SHOULDER", "evidence_ids": ["EVD-R1-FIORE", "EVD-COACHING-NEUROFASCIAL"], "rationale": "External rotators (>=9.8%), Powell/Trap-3 (10.6%), and reverse curls shield high-brace shoulders and wrists."},
+    {"id": "E-097", "predicate": "MITIGATES", "source": "BLK-01", "target": "RSK-TBI", "evidence_ids": ["EVD-NECK-HAE", "EVD-VESTIB-2023"], "rationale": "Sharp visual-vestibular line-picking and cervical motor control reduce collision risk alongside strict HAE stop rules."},
+
+    {"id": "E-098", "predicate": "DEMANDS", "source": "SPT-SKI", "target": "SYS-BDY-STRUCT", "evidence_ids": ["EVD-SKIMO-2018"], "rationale": "Backcountry descents demand high eccentric VMO/quad and fast-twitch hamstring torque."},
+    {"id": "E-099", "predicate": "DEMANDS", "source": "SPT-R1", "target": "SYS-BDY-FASCIA", "evidence_ids": ["EVD-TLF-2021", "EVD-R1-FIORE"], "rationale": "R1 solo strokes transmit explosive diagonal power across the posterior TLF glute-lat sling."},
+    {"id": "E-100", "predicate": "DEMANDS", "source": "SPT-MTB", "target": "SYS-BRN-SENSORY", "evidence_ids": ["EVD-VESTIB-2023"], "rationale": "Technical singletrack demands rapid near-far focal switches, saccades, and VOR under chatter."}
+  ]
+}
