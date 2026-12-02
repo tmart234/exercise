@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "athlete_id": "ATH-CO-32M-DEFAULT",
+  "demographics": {
+    "age_years": 32,
+    "sex": "male",
+    "home_elevation_ft": 5400
+  },
+  "stage": "stage_1_foundation",
+  "coaching_mode": "mode_2_4day_balanced",
+  "tissue_phenotype": "balanced",
+  "body_state": {
+    "l5s1_history": "Prior L5-S1 intervertebral disc rupture; fully healed clinically with zero current radicular symptoms. Account for latent multifidus fibrosis, lumbar myofibroblast sensitivity, TLF shear loss, and FRP flexion guard.",
+    "l5s1_traffic_light": "green",
+    "active_tendon_flare": "none",
+    "xie_toe_roll_baseline": "untested",
+    "structural_balance_flags": [
+      "Audit Seated DB External Rotation (>=9.8% press) before heavy R1 runoff",
+      "Build VMO step-ups and fast-twitch low-rep hamstrings pre-ski"
+    ]
+  },
+  "brain_state": {
+    "concussion_hae_traffic_light": "green",
+    "avg_sleep_hours": 7.5,
+    "morning_hrv_status": "untracked",
+    "motor_focus_phase": "internal_remapping",
+    "sensory_baseline_notes": "Baseline Cobb visual-vestibular (near-far, VOR) and R-Phase joint mapping to be graded Day 0.",
+    "cognitive_longevity_priorities": [
+      "Hippocampal neurogenesis + novel skill survival (MAP principle)",
+      "Cerebral white-matter maintenance via >=2x/wk progressive resistance training",
+      "Daily vagal tone / prefrontal neurovisceral resilience & anti-neuroinflammation",
+      "Protected 7.5-9h sleep for overnight glymphatic clearance & focal sleep spindles",
+      "Multi-planar cervical stability & visual-vestibular line-picking for mountain HAE safety"
+    ]
+  },
+  "colorado_sports": {
+    "active_season": "summer_mtb_general",
+    "target_sport_ids": ["SPT-SKI", "SPT-R1", "SPT-MTB"],
+    "upcoming_high_altitude_exposure_ft": 11500
+  },
+  "logistics": {
+    "days_per_week": 4,
+    "session_minutes": 55,
+    "equipment": [
+      "barefoot_floor_space",
+      "slant_board",
+      "firm_physio_ball_65cm",
+      "pvc_pipe",
+      "resistance_bands",
+      "dumbbells_kettlebells",
+      "pullup_bar",
+      "incline_treadmill_or_bike_or_hills"
+    ]
+  }
+}

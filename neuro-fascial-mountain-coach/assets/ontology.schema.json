@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmart234/exercise/neuro-fascial-mountain-coach/assets/ontology.schema.json",
+  "title": "Brain + Body Athletic Ontology Graph Schema",
+  "description": "Formal schema for the Neuro-Fascial Mountain Athlete Coach ontology enforcing 50/50 Brain-Body parity, typed provenance, epistemic evidence grading, and closed-loop tension resolution.",
+  "type": "object",
+  "required": ["schema_version", "ontology_version", "method_pillar", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "ontology_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "last_verified": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "method_pillar": {
+      "type": "object",
+      "required": ["best_practice", "process_set", "framework"],
+      "properties": {
+        "best_practice": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "process_set": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "framework": {
+          "type": "object",
+          "required": ["ontology_ref", "viewpoint_ids"],
+          "properties": {
+            "ontology_ref": { "type": "string" },
+            "viewpoint_ids": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "pattern": "^VP-[A-Z0-9-]+$" }
+            }
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "summary"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(DOM|SYS|MST|EVD|TNS|RSK|BLK|SPT|VP)-[A-Z0-9-]+$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "domain",
+              "biological_system",
+              "lineage",
+              "evidence",
+              "tension",
+              "risk_gate",
+              "session_block",
+              "sport_domain",
+              "viewpoint"
+            ]
+          },
+          "name": { "type": "string", "minLength": 2 },
+          "summary": { "type": "string", "minLength": 10 },
+          "domain_id": {
+            "type": "string",
+            "pattern": "^DOM-[A-Z0-9-]+$"
+          },
+          "tier": {
+            "type": "string",
+            "enum": ["core_master", "supporting_science"]
+          },
+          "mechanisms": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "failure_modes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "weekly_med": { "type": "string" },
+          "citation": { "type": "string" },
+          "identifier": { "type": "string" },
+          "evidence_grade": {
+            "type": "string",
+            "enum": [
+              "peer_reviewed_rct_meta",
+              "peer_reviewed_human_mechanistic",
+              "clinical_consensus",
+              "peer_reviewed_preclinical",
+              "empirical_coaching_model",
+              "heuristic_with_caveat"
+            ]
+          },
+          "caveat": { "type": "string" },
+          "conflict": { "type": "string" },
+          "resolution": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["critical_stop", "high_autoregulate", "moderate_adapt"]
+          },
+          "red_flags": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "mitigation_protocol": { "type": "string" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "duration_min": { "type": "string" },
+          "stakeholder": { "type": "string" },
+          "concerns": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "included_node_types": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "primary_demands": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["id", "predicate", "source", "target", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E-[0-9]{3,}$"
+          },
+          "predicate": {
+            "type": "string",
+            "enum": [
+              "BELONGS_TO",
+              "TARGETS",
+              "INFORMS",
+              "SUPPORTED_BY",
+              "MITIGATES",
+              "DEMANDS",
+              "EXPOSES_TO",
+              "CONFLICTS_WITH",
+              "RESOLVED_BY",
+              "COUPLES_TO"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(DOM|SYS|MST|EVD|TNS|RSK|BLK|SPT|VP)-[A-Z0-9-]+$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(DOM|SYS|MST|EVD|TNS|RSK|BLK|SPT|VP)-[A-Z0-9-]+$"
+          },
+          "coupling_mechanism": {
+            "type": "string",
+            "enum": [
+              "MYOKINE_FUELS",
+              "SURVIVAL_GATES",
+              "VAGAL_DAMPENS",
+              "THREAT_GOVERNS",
+              "SLEEP_CONSOLIDATES",
+              "MECHANORECEPTOR_INFORMS",
+              "WHITE_MATTER_PRESERVES",
+              "ALTITUDE_STRESSES"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^EVD-[A-Z0-9-]+$" }
+          },
+          "rationale": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}
