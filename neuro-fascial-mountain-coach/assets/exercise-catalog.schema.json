@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tmart234/exercise/neuro-fascial-mountain-coach/assets/exercise-catalog.schema.json",
+  "title": "Neuro-Fascial Mountain Athlete Practitioner Exercise Catalog Schema",
+  "description": "Structured, multi-category, practitioner-attributed exercise and execution-modifier catalog powering deterministic, ontology-verified workout selection.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "catalog_version",
+    "last_verified",
+    "category_taxonomy",
+    "equipment_vocabulary",
+    "modifiers",
+    "exercises"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "catalog_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "last_verified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "category_taxonomy": {
+      "type": "object",
+      "minProperties": 10,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "group", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string", "minLength": 2 },
+          "group": {
+            "type": "string",
+            "enum": ["neuro", "fascial", "plyometrics", "strength", "tendon_rehab", "conditioning", "recovery"]
+          },
+          "description": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "equipment_vocabulary": {
+      "type": "array",
+      "minItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+    },
+    "modifiers": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "master_ids",
+          "evidence_ids",
+          "applies_to_blocks",
+          "applies_to_categories",
+          "min_stage",
+          "rule_summary",
+          "source_note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^MOD-[A-Z0-9-]+$" },
+          "name": { "type": "string", "minLength": 3 },
+          "master_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^MST-[0-9]{2}$" }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^EVD-[A-Z0-9-]+$" }
+          },
+          "applies_to_blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^BLK-0[1-7]$" }
+          },
+          "applies_to_categories": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "min_stage": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "rule_summary": { "type": "string", "minLength": 15 },
+          "source_note": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "master_ids",
+          "source_note",
+          "evidence_ids",
+          "categories",
+          "blocks",
+          "movement_slot",
+          "system_ids",
+          "sport_ids",
+          "min_stage",
+          "l5s1_clearance",
+          "concussion_clearance",
+          "tendon_rehab_for",
+          "tendon_avoid_during",
+          "equipment_required",
+          "surface",
+          "fatigue_cost",
+          "phenotype_bias",
+          "prescription",
+          "cues"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^EX-[A-Z0-9-]+$" },
+          "name": { "type": "string", "minLength": 3 },
+          "master_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^MST-[0-9]{2}$" }
+          },
+          "source_note": { "type": "string", "minLength": 10 },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^EVD-[A-Z0-9-]+$" }
+          },
+          "categories": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string" }
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^BLK-0[1-7]$" }
+          },
+          "movement_slot": {
+            "type": "string",
+            "enum": [
+              "visual",
+              "vestibular",
+              "cranial_nerve",
+              "joint_map",
+              "nerve_glide",
+              "cognitive_task",
+              "cervical_motor",
+              "foot_arch",
+              "axial_decompression",
+              "hip_pelvic_ball",
+              "hand_distal",
+              "plyo_absorption",
+              "plyo_rebound",
+              "plyo_shock",
+              "fascial_recoil",
+              "ballwork_sequencing",
+              "rotational_power",
+              "poolwork_reactive",
+              "cognitive_reactive",
+              "lower_knee_vmo",
+              "lower_hinge_hamstring",
+              "lower_glute",
+              "upper_pull",
+              "upper_push",
+              "upper_fixator_cuff",
+              "upper_forearm_grip",
+              "core_carry",
+              "neck_tbi_strength",
+              "tendon_rehab",
+              "poolwork_strength",
+              "aerobic_zone2",
+              "hiit_repeatable",
+              "benchmark_trial",
+              "taper_play",
+              "poolwork_conditioning",
+              "fascial_rolling",
+              "vagal_reset",
+              "motor_imagery",
+              "sleep_protocol"
+            ]
+          },
+          "system_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^SYS-(BRN|BDY)-[A-Z0-9-]+$" }
+          },
+          "sport_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^SPT-[A-Z0-9-]+$" }
+          },
+          "min_stage": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "l5s1_clearance": {
+            "type": "string",
+            "enum": ["red_safe", "yellow_safe", "green_only"]
+          },
+          "concussion_clearance": {
+            "type": "string",
+            "enum": ["red_safe", "yellow_monitor_ok", "green_only"]
+          },
+          "tendon_rehab_for": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["patellar", "achilles", "proximal_hamstring", "rotator_cuff", "elbow_forearm"]
+            }
+          },
+          "tendon_avoid_during": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["patellar", "achilles", "proximal_hamstring", "rotator_cuff", "elbow_forearm"]
+            }
+          },
+          "equipment_required": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+          },
+          "equipment_alternatives": { "type": "string" },
+          "surface": {
+            "type": "string",
+            "enum": [
+              "barefoot",
+              "stable_floor",
+              "physio_ball",
+              "slant_board",
+              "pvc_pipe",
+              "pool",
+              "erg_or_trail",
+              "any"
+            ]
+          },
+          "fatigue_cost": {
+            "type": "string",
+            "enum": ["low", "moderate", "high"]
+          },
+          "phenotype_bias": {
+            "type": "object",
+            "required": ["viking_stiff", "balanced", "contortionist_hypermobile"],
+            "additionalProperties": false,
+            "properties": {
+              "viking_stiff": { "type": "integer", "minimum": -2, "maximum": 2 },
+              "balanced": { "type": "integer", "minimum": -2, "maximum": 2 },
+              "contortionist_hypermobile": { "type": "integer", "minimum": -2, "maximum": 2 }
+            }
+          },
+          "prescription": {
+            "type": "object",
+            "required": ["sets", "reps_or_duration", "tempo", "rest"],
+            "additionalProperties": false,
+            "properties": {
+              "sets": { "type": "string" },
+              "reps_or_duration": { "type": "string" },
+              "tempo": { "type": "string" },
+              "rest": { "type": "string" },
+              "notes": { "type": "string" }
+            }
+          },
+          "cues": {
+            "type": "object",
+            "required": ["internal", "external", "differential", "safety"],
+            "additionalProperties": false,
+            "properties": {
+              "internal": { "type": "string", "minLength": 8 },
+              "external": { "type": "string", "minLength": 8 },
+              "differential": { "type": "string", "minLength": 8 },
+              "safety": { "type": "string", "minLength": 8 }
+            }
+          },
+          "structural_balance_target": { "type": "string" },
+          "progresses_from": { "type": "string", "pattern": "^EX-[A-Z0-9-]+$" },
+          "progresses_to": { "type": "string", "pattern": "^EX-[A-Z0-9-]+$" }
+        }
+      }
+    }
+  }
+}

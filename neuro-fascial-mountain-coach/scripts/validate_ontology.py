@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Stdlib-only ontology validator, Brain-Body parity auditor, and provenance tracer.
+"""Stdlib-only ontology & exercise catalog validator, Brain-Body parity auditor, and provenance tracer.
 
 Usage:
     python3 scripts/validate_ontology.py validate [path/to/ontology-graph.json]
+    python3 scripts/validate_ontology.py validate-catalog [path/to/exercise-catalog.json] [path/to/ontology-graph.json]
     python3 scripts/validate_ontology.py audit-brain-body [path/to/ontology-graph.json]
     python3 scripts/validate_ontology.py trace <NODE_ID> [path/to/ontology-graph.json]
     python3 scripts/validate_ontology.py validate-profile [path/to/athlete-profile.json]
@@ -23,6 +24,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = SCRIPT_DIR.parent / "assets"
 DEFAULT_GRAPH = ASSETS_DIR / "ontology-graph.json"
 DEFAULT_PROFILE = ASSETS_DIR / "athlete-profile-example.json"
+DEFAULT_CATALOG = ASSETS_DIR / "exercise-catalog.json"
 
 TYPE_TO_PREFIX = {
     "domain": "DOM-",
@@ -35,6 +37,18 @@ TYPE_TO_PREFIX = {
     "sport_domain": "SPT-",
     "viewpoint": "VP-",
 }
+
+REQUIRED_TENDON_REGIONS = {
+    "patellar",
+    "achilles",
+    "proximal_hamstring",
+    "rotator_cuff",
+    "elbow_forearm",
+}
+
+VALID_L5S1_CLEARANCES = {"red_safe", "yellow_safe", "green_only"}
+VALID_CONCUSSION_CLEARANCES = {"red_safe", "yellow_monitor_ok", "green_only"}
+VALID_FATIGUE_COSTS = {"low", "moderate", "high"}
 
 VALID_EVIDENCE_GRADES = {
     "peer_reviewed_rct_meta",
@@ -267,6 +281,162 @@ def validate_profile(profile: dict[str, Any], graph: dict[str, Any]) -> list[str
     return errors
 
 
+def validate_catalog(catalog: dict[str, Any], graph: dict[str, Any]) -> tuple[list[str], list[str]]:
+    """Cross-validate exercise-catalog.json against ontology-graph.json and mode/safety invariants."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    req_top = (
+        "schema_version", "catalog_version", "last_verified",
+        "category_taxonomy", "equipment_vocabulary", "modifiers", "exercises",
+    )
+    for k in req_top:
+        if k not in catalog:
+            errors.append(f"Catalog missing required top-level key: {k}")
+    if errors:
+        return errors, warnings
+
+    by_id = {n["id"]: n for n in graph["nodes"]}
+    master_ids = {n["id"] for n in graph["nodes"] if n["type"] == "lineage"}
+    evd_ids = {n["id"] for n in graph["nodes"] if n["type"] == "evidence"}
+    sys_ids = {n["id"] for n in graph["nodes"] if n["type"] == "biological_system"}
+    blk_ids = {n["id"] for n in graph["nodes"] if n["type"] == "session_block"}
+    sport_ids = {n["id"] for n in graph["nodes"] if n["type"] == "sport_domain"}
+
+    valid_cats = set(catalog["category_taxonomy"].keys())
+    valid_equip = set(catalog["equipment_vocabulary"])
+
+    # 1. Validate modifiers
+    mod_ids: set[str] = set()
+    masters_covered: set[str] = set()
+    for idx, mod in enumerate(catalog["modifiers"]):
+        mid = mod.get("id", "")
+        if not re.match(r"^MOD-[A-Z0-9-]+$", mid):
+            errors.append(f"Modifier #{idx} invalid ID '{mid}'")
+        if mid in mod_ids:
+            errors.append(f"Duplicate modifier ID: {mid}")
+        mod_ids.add(mid)
+        for m in mod.get("master_ids", []):
+            if m not in master_ids:
+                errors.append(f"Modifier {mid} references unknown master '{m}'")
+            else:
+                masters_covered.add(m)
+        for ev in mod.get("evidence_ids", []):
+            if ev not in evd_ids:
+                errors.append(f"Modifier {mid} references unknown evidence '{ev}'")
+        for b in mod.get("applies_to_blocks", []):
+            if b not in blk_ids:
+                errors.append(f"Modifier {mid} references unknown block '{b}'")
+        for c in mod.get("applies_to_categories", []):
+            if c not in valid_cats:
+                errors.append(f"Modifier {mid} references unknown category '{c}'")
+
+    # 2. Validate exercises
+    ex_ids: set[str] = set()
+    for idx, item in enumerate(catalog["exercises"]):
+        eid = item.get("id", "")
+        if not re.match(r"^EX-[A-Z0-9-]+$", eid):
+            errors.append(f"Exercise #{idx} invalid ID '{eid}'")
+        if eid in ex_ids:
+            errors.append(f"Duplicate exercise ID: {eid}")
+        ex_ids.add(eid)
+
+    systems_covered: set[str] = set()
+    blocks_covered: set[str] = set()
+    cats_covered: set[str] = set()
+    zero_gym_blocks: set[str] = set()
+    yellow_blocks: set[str] = set()
+    tendon_rehab_covered: set[str] = set()
+    multi_cat_count = 0
+
+    for item in catalog["exercises"]:
+        eid = item["id"]
+        if len(item.get("categories", [])) > 1:
+            multi_cat_count += 1
+        for m in item.get("master_ids", []):
+            if m not in master_ids:
+                errors.append(f"Exercise {eid} references unknown master '{m}'")
+            else:
+                masters_covered.add(m)
+        for ev in item.get("evidence_ids", []):
+            if ev not in evd_ids:
+                errors.append(f"Exercise {eid} references unknown evidence '{ev}'")
+        for c in item.get("categories", []):
+            if c not in valid_cats:
+                errors.append(f"Exercise {eid} references unknown category '{c}'")
+            else:
+                cats_covered.add(c)
+        for b in item.get("blocks", []):
+            if b not in blk_ids:
+                errors.append(f"Exercise {eid} references unknown block '{b}'")
+            else:
+                blocks_covered.add(b)
+        for s in item.get("system_ids", []):
+            if s not in sys_ids:
+                errors.append(f"Exercise {eid} references unknown system '{s}'")
+            else:
+                systems_covered.add(s)
+        for sp in item.get("sport_ids", []):
+            if sp not in sport_ids:
+                errors.append(f"Exercise {eid} references unknown sport '{sp}'")
+        for eq in item.get("equipment_required", []):
+            if eq not in valid_equip:
+                errors.append(f"Exercise {eid} uses undeclared equipment token '{eq}'")
+
+        if item.get("l5s1_clearance") not in VALID_L5S1_CLEARANCES:
+            errors.append(f"Exercise {eid} invalid l5s1_clearance '{item.get('l5s1_clearance')}'")
+        if item.get("concussion_clearance") not in VALID_CONCUSSION_CLEARANCES:
+            errors.append(f"Exercise {eid} invalid concussion_clearance '{item.get('concussion_clearance')}'")
+        if item.get("fatigue_cost") not in VALID_FATIGUE_COSTS:
+            errors.append(f"Exercise {eid} invalid fatigue_cost '{item.get('fatigue_cost')}'")
+        if item.get("min_stage") not in (1, 2, 3):
+            errors.append(f"Exercise {eid} invalid min_stage '{item.get('min_stage')}'")
+
+        for link_key in ("progresses_from", "progresses_to"):
+            target = item.get(link_key)
+            if target and target not in ex_ids:
+                errors.append(f"Exercise {eid} dangling {link_key} -> '{target}'")
+
+        if item.get("min_stage") == 1 and not item.get("equipment_required"):
+            zero_gym_blocks.update(item.get("blocks", []))
+        if item.get("l5s1_clearance") in ("yellow_safe", "red_safe"):
+            yellow_blocks.update(item.get("blocks", []))
+        for tr in item.get("tendon_rehab_for", []):
+            if tr not in REQUIRED_TENDON_REGIONS:
+                errors.append(f"Exercise {eid} invalid tendon_rehab_for '{tr}'")
+            else:
+                tendon_rehab_covered.add(tr)
+        for ta in item.get("tendon_avoid_during", []):
+            if ta not in REQUIRED_TENDON_REGIONS:
+                errors.append(f"Exercise {eid} invalid tendon_avoid_during '{ta}'")
+
+        cues = item.get("cues", {})
+        for ck in ("internal", "external", "differential", "safety"):
+            if len(cues.get(ck, "").strip()) < 8:
+                errors.append(f"Exercise {eid} missing substantive cues.{ck}")
+
+    # 3. Completeness & safety coverage invariants
+    for missing_sys in sorted(sys_ids - systems_covered):
+        errors.append(f"Catalog coverage failure: ontology system {missing_sys} has 0 exercises")
+    for missing_blk in sorted(blk_ids - blocks_covered):
+        errors.append(f"Catalog coverage failure: session block {missing_blk} has 0 exercises")
+    for missing_mst in sorted(master_ids - masters_covered):
+        errors.append(f"Catalog coverage failure: practitioner lineage {missing_mst} has 0 exercises/modifiers")
+    for missing_cat in sorted(valid_cats - cats_covered):
+        errors.append(f"Catalog coverage failure: category '{missing_cat}' has 0 exercises")
+    for missing_zg in sorted(blk_ids - zero_gym_blocks):
+        errors.append(f"Travel Zero-Gym coverage failure: {missing_zg} has 0 Stage-1 zero-equipment exercises")
+    for missing_ylw in sorted((blk_ids - {"BLK-03"}) - yellow_blocks):
+        errors.append(f"Yellow-Day L5-S1 coverage failure: {missing_ylw} has 0 yellow/red-safe exercises")
+    for missing_tnd in sorted(REQUIRED_TENDON_REGIONS - tendon_rehab_covered):
+        errors.append(f"Tendon-Flare rehab failure: missing Baar 3LD rehab exercise for '{missing_tnd}'")
+
+    if multi_cat_count < 20:
+        warnings.append(f"Low multi-category spanning count: {multi_cat_count}")
+
+    return errors, warnings
+
+
 def print_brain_body_audit(data: dict[str, Any]) -> None:
     by_id = {n["id"]: n for n in data["nodes"]}
     incoming: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -323,7 +493,7 @@ def trace_node(data: dict[str, Any], node_id: str) -> int:
 
 
 def run_self_test() -> int:
-    """Verify validator catches real broken graphs and passes canonical graph + profile."""
+    """Verify validator catches real broken graphs/catalogs and passes canonical assets."""
     base = load_json(DEFAULT_GRAPH)
     errs, _ = validate_graph(base)
     assert not errs, f"Canonical graph failed validation: {errs}"
@@ -360,7 +530,22 @@ def run_self_test() -> int:
     pe = validate_profile(prof, base)
     assert not pe, f"Default profile failed validation: {pe}"
 
-    print("SELF-TEST PASSED: all 4 regression checks + canonical ontology + athlete profile verified.")
+    # 5. Validate canonical exercise catalog & catch broken catalog references
+    cat = load_json(DEFAULT_CATALOG)
+    ce, cw = validate_catalog(cat, base)
+    assert not ce, f"Canonical catalog failed validation: {ce}"
+
+    bad_cat = copy.deepcopy(cat)
+    bad_cat["exercises"][0]["master_ids"] = ["MST-99"]
+    bad_cat["exercises"][0]["categories"] = ["not_a_real_category"]
+    bce, _ = validate_catalog(bad_cat, base)
+    assert any("unknown master" in m for m in bce), f"Failed to catch unknown master in catalog: {bce}"
+    assert any("unknown category" in m for m in bce), f"Failed to catch unknown category in catalog: {bce}"
+
+    print(
+        f"SELF-TEST PASSED: all 6 regression checks + canonical ontology + athlete profile "
+        f"+ exercise catalog ({len(cat['exercises'])} exercises, {len(cat['modifiers'])} modifiers) verified."
+    )
     return 0
 
 
@@ -387,6 +572,28 @@ def main(argv: list[str]) -> int:
         counts = Counter(n["type"] for n in data["nodes"])
         print(f"VALIDATION PASSED: {len(data['nodes'])} nodes, {len(data['edges'])} edges.")
         print("Node breakdown:", dict(sorted(counts.items())))
+        return 0
+
+    if cmd == "validate-catalog":
+        c_path = Path(argv[2]) if len(argv) > 2 else DEFAULT_CATALOG
+        g_path = Path(argv[3]) if len(argv) > 3 else DEFAULT_GRAPH
+        cat = load_json(c_path)
+        graph = load_json(g_path)
+        errs, warns = validate_catalog(cat, graph)
+        for w in warns:
+            print(f"WARNING: {w}")
+        if errs:
+            for e in errs:
+                print(f"ERROR: {e}", file=sys.stderr)
+            print(f"CATALOG VALIDATION FAILED ({len(errs)} errors).", file=sys.stderr)
+            return 1
+        multi = sum(1 for e in cat["exercises"] if len(e["categories"]) > 1)
+        zero_gym = sum(1 for e in cat["exercises"] if e["min_stage"] == 1 and not e["equipment_required"])
+        print(
+            f"CATALOG VALIDATION PASSED: {len(cat['exercises'])} exercises "
+            f"({multi} multi-category, {zero_gym} Stage-1 zero-equipment), "
+            f"{len(cat['modifiers'])} modifiers, {len(cat['category_taxonomy'])} categories."
+        )
         return 0
 
     if cmd == "audit-brain-body":

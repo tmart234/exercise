@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "ontology_version": "3.0.0",
-  "last_verified": "2026-12-01",
+  "ontology_version": "3.1.0",
+  "last_verified": "2026-12-04",
   "method_pillar": {
     "best_practice": [
       "Peer-reviewed neuroscience, cognitive longevity, fascia biology, spine medicine, tendon mechanobiology, motor learning, and high-altitude physiology",
@@ -419,8 +419,8 @@
     {
       "id": "EVD-BAAR-2017",
       "type": "evidence",
-      "name": "Shaw & Baar (2017) & Baar (2017) Collagen/Tendon Mechanobiology",
-      "summary": "15g gelatin + 50mg Vit C 60 min pre-load doubles PINP collagen synthesis; tendon signaling saturates in <=10 min with >=6h refractory period.",
+      "name": "Shaw & Baar (2017) & Baar (2017/2025) Collagen & 3LD Tendon Mechanobiology",
+      "summary": "15g gelatin + 50mg Vit C 30-60 min pre-load doubles PINP collagen synthesis; tendon signaling saturates in <=10 min with >=6h refractory period; 3LD low-jerk ramped 30s isometrics (3-5s ramp-in/out; ~40-50% MVC 'ooh' tension when irritated, 70-80% once tolerant) relieve stress-shielding.",
       "citation": "Shaw G et al. AJCN 2017;105(1):136-143; Baar K. Sports Med 2017;47:5-11.",
       "identifier": "PMC5183725 / PMC5371618",
       "evidence_grade": "peer_reviewed_human_mechanistic",
@@ -575,6 +575,26 @@
       "identifier": "PMC8139349 / PMC9987524",
       "evidence_grade": "heuristic_with_caveat",
       "caveat": "PMC9987524 shows Braverman temperament scores do NOT map 1:1 to measured brain neurotransmitter concentrations; PMC8139349 shows rep tests have moderate correlation only—never treat as biopsy or neurochemical diagnosis."
+    },
+    {
+      "id": "EVD-XIE-RCT-2026",
+      "type": "evidence",
+      "name": "Hawkins, Xie, Wilson et al. (2026) Hyperarch Fascia Training RCT",
+      "summary": "12-week decentralized RCT (n=43 completers) of barefoot Hyperarch protocol (meridian rolling, elevated towel curls, toe raises, single-leg marble balance, hops, forefoot drills, whole-body unit imagery) significantly improved CAIT ankle stability (p=0.008, d=1.54) and CMJ jump height (+8.66 cm vs control, p=0.017).",
+      "citation": "Hawkins KB II, Xie C, Wilson JM et al. Sports (Basel). 2026;14(10):468 (NCT06959472).",
+      "identifier": "doi:10.3390/sports14100468 / NCT06959472",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "HIGH-HONESTY CAVEATS: Unblinded decentralized trial vs passive ADL control, 50% HFT attrition (22/44 dropped), co-authored by HFT founder Chong Xie, My Jump Lab phone app estimates, and 3 moderate adverse events occurred during unsupervised practice—reinforcing supervised/gradual progression."
+    },
+    {
+      "id": "EVD-AQUA-2022",
+      "type": "evidence",
+      "name": "Therapeutic Aquatic Resistance & Low-Back Pain RCTs (Peng 2022; Fail 2022)",
+      "summary": "Aquatic exercise outperforms standard physical therapy modalities for chronic low-back pain in a 2022 JAMA Network Open RCT; aquatic plyometrics and drag-resistance training build power/agility with minimal joint compression.",
+      "citation": "Peng M et al. JAMA Netw Open. 2022;5(1):e2142069; Fail LB et al. Scand J Med Sci Sports. 2022;32(3):465-486.",
+      "identifier": "PMID:34913530 / JAMA-2022-e2142069",
+      "evidence_grade": "peer_reviewed_rct_meta",
+      "caveat": "Most aquatic resistance RCTs study clinical LBP or general/older adults; elite high-velocity Aqualogix/SSL Poolwork applications combine this base with coach-reported athletic case series."
     },
 
     {
@@ -991,6 +1011,8 @@
 
     {"id": "E-098", "predicate": "DEMANDS", "source": "SPT-SKI", "target": "SYS-BDY-STRUCT", "evidence_ids": ["EVD-SKIMO-2018"], "rationale": "Backcountry descents demand high eccentric VMO/quad and fast-twitch hamstring torque."},
     {"id": "E-099", "predicate": "DEMANDS", "source": "SPT-R1", "target": "SYS-BDY-FASCIA", "evidence_ids": ["EVD-TLF-2021", "EVD-R1-FIORE"], "rationale": "R1 solo strokes transmit explosive diagonal power across the posterior TLF glute-lat sling."},
-    {"id": "E-100", "predicate": "DEMANDS", "source": "SPT-MTB", "target": "SYS-BRN-SENSORY", "evidence_ids": ["EVD-VESTIB-2023"], "rationale": "Technical singletrack demands rapid near-far focal switches, saccades, and VOR under chatter."}
+    {"id": "E-100", "predicate": "DEMANDS", "source": "SPT-MTB", "target": "SYS-BRN-SENSORY", "evidence_ids": ["EVD-VESTIB-2023"], "rationale": "Technical singletrack demands rapid near-far focal switches, saccades, and VOR under chatter."},
+    {"id": "E-101", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-TENSEG", "target": "EVD-XIE-RCT-2026", "rationale": "Oct 2026 Hyperarch RCT provides initial randomized human evidence for barefoot foot-to-glute protocols on CAIT ankle stability and CMJ, balanced by attrition/COI caveats."},
+    {"id": "E-102", "predicate": "SUPPORTED_BY", "source": "SYS-BDY-SPINE", "target": "EVD-AQUA-2022", "rationale": "2022 JAMA Network Open RCT supports zero-spinal-load aquatic resistance (Marinovich Poolwork) for low-back recovery and conditioning."}
   ]
 }
